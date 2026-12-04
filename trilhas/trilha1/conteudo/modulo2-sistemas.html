@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 2: Pensamento em Sistemas | FIA 2026</title>
-  <meta name="description" content="Pensamento em Sistemas - A Saida do Chat. Aprenda a pensar em fluxos e sistemas.">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 2: Pensamento em Sistemas | FIA 2026</title> <meta name="description" content="Pensamento em Sistemas - A Saida do Chat. Aprenda a pensar em fluxos e sistemas."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -18,351 +39,7 @@
           }
         }
       }
-    }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .prose h2 { margin-top: 2rem; margin-bottom: 1rem; }
-    .prose h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; }
-    .prose p { margin-bottom: 1rem; }
-    .prose ul { margin-bottom: 1rem; padding-left: 1.5rem; }
-    .prose li { margin-bottom: 0.5rem; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen">
-
-  <!-- Navegacao -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          <span>Voltar para Modulos</span>
-        </a>
-        <div class="flex items-center space-x-4">
-          <span class="text-emerald-500 font-semibold hidden sm:block">Modulo 02</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">ARCKHÉ AI</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="mb-12">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">02</div>
-        <div>
-          <span class="text-emerald-500 font-semibold text-sm">TRILHA 1 - INTRODUCAO</span>
-          <h1 class="text-3xl sm:text-4xl font-bold">Pensamento em Sistemas</h1>
-        </div>
-      </div>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400">A Saida do "Chat" - Pare de conversar e comece a construir fluxos.</p>
-    </div>
-
-    <!-- Content -->
-    <article class="prose prose-lg dark:prose-invert max-w-none">
-
-      <!-- Intro Box -->
-      <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800 mb-8">
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0">
-          O erro mais comum de quem comeca em IA e ficar preso na interface de chat. Para automacao, precisamos pensar em <strong>fluxos e sistemas</strong>. Quase todo processo de negocio pode ser decomposto em um modelo simples, que e a base de toda automacao.
-        </p>
-      </div>
-
-      <!-- Modelo Mental -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span>
-          O Modelo Entrada-Processamento-Saida
-        </h2>
-
-        <p class="text-neutral-600 dark:text-neutral-400 mb-6">O modelo mental que usaremos em todo o curso e simples e poderoso:</p>
-
-        <!-- Visual Flow -->
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 shadow-sm mb-6">
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="text-center">
-              <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                <svg class="w-10 h-10 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">ENTRADA</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">O que inicia o processo?</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Email, formulario, mensagem WhatsApp</p>
-            </div>
-
-            <div class="text-center relative">
-              <div class="hidden md:block absolute top-10 -left-4 w-8">
-                <svg class="w-8 h-8 text-neutral-300 dark:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </div>
-              <div class="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                <svg class="w-10 h-10 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">PROCESSAMENTO</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">Que decisoes e transformacoes?</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Classificar, resumir, extrair dados</p>
-              <div class="hidden md:block absolute top-10 -right-4 w-8">
-                <svg class="w-8 h-8 text-neutral-300 dark:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
-              </div>
-            </div>
-
-            <div class="text-center">
-              <div class="w-20 h-20 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3">
-                <svg class="w-10 h-10 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">SAIDA</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">Qual e o resultado final?</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Resposta enviada, tarefa criada, planilha atualizada</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Mudanca de Mentalidade -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span>
-          Saindo da Mentalidade de Chat
-        </h2>
-
-        <div class="bg-gradient-to-r from-red-50 to-emerald-50 dark:from-red-900/20 dark:to-emerald-900/20 p-6 rounded-2xl mb-6">
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="text-center">
-              <div class="w-12 h-12 bg-red-200 dark:bg-red-800 rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg class="w-6 h-6 text-red-600 dark:text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-red-600 dark:text-red-400 mb-2">Mentalidade de Chat</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">"Vou conversar com a IA e ver o que ela me diz"</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-2 m-0">Manual, inconsistente, demorado</p>
-            </div>
-
-            <div class="text-center">
-              <div class="w-12 h-12 bg-emerald-200 dark:bg-emerald-800 rounded-full flex items-center justify-center mx-auto mb-3">
-                <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Mentalidade de Sistema</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">"Vou desenhar um fluxo onde a IA executa uma etapa especifica"</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-2 m-0">Automatico, consistente, escalavel</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-emerald-100 dark:bg-emerald-900/30 p-5 rounded-xl border-l-4 border-emerald-500">
-          <p class="font-semibold text-emerald-700 dark:text-emerald-400 m-0">Principio Norteador:</p>
-          <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-2">Pare de pensar em "conversar com a IA" e comece a pensar em "desenhar um fluxo onde a IA executa uma etapa especifica".</p>
-        </div>
-      </section>
-
-      <!-- Exemplo Pratico -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span>
-          Exemplo: Resposta a Orcamentos
-        </h2>
-
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <h4 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Processo: Responder pedidos de orcamento</h4>
-
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <span class="font-bold text-blue-600 dark:text-blue-400">E</span>
-              </div>
-              <div>
-                <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Entrada</h5>
-                <p class="text-neutral-600 dark:text-neutral-400 m-0">Email do cliente pedindo orcamento para servico X</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <span class="font-bold text-emerald-600 dark:text-emerald-400">P</span>
-              </div>
-              <div>
-                <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Processamento</h5>
-                <ul class="text-neutral-600 dark:text-neutral-400 m-0 pl-4">
-                  <li>Extrair informacoes do email (servico, quantidade, prazo)</li>
-                  <li>Consultar tabela de precos</li>
-                  <li>Gerar proposta personalizada</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <span class="font-bold text-purple-600 dark:text-purple-400">S</span>
-              </div>
-              <div>
-                <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Saida</h5>
-                <p class="text-neutral-600 dark:text-neutral-400 m-0">Email de resposta com orcamento formatado + registro na planilha de leads</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg border-l-4 border-amber-500">
-            <p class="font-semibold text-amber-700 dark:text-amber-400 m-0">Gargalo Identificado:</p>
-            <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-1">O processamento manual e lento e propenso a erros de calculo ou esquecimento de detalhes.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Exercicio Pratico -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span>
-          Exercicio Pratico
-        </h2>
-
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-2xl text-white shadow-xl">
-          <h3 class="text-xl font-bold mb-4 text-white">Mapeie seu proprio processo</h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span>
-              <p class="m-0">Escolha um processo simples do seu dia a dia (ex: responder a um pedido de orcamento, agendar uma reuniao, processar um pedido).</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span>
-              <p class="m-0">Descreva em bullets: Qual e a <strong>Entrada</strong>? Quais sao as etapas do <strong>Processamento</strong>? Qual e a <strong>Saida</strong> esperada?</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span>
-              <p class="m-0">Identifique o maior <strong>Gargalo</strong>: Onde o processo e mais lento ou mais propenso a erros?</p>
-            </div>
-          </div>
-
-          <div class="mt-6 p-4 bg-white/10 rounded-xl">
-            <p class="text-sm m-0"><strong>Objetivo:</strong> Este exercicio ajuda voce a ver seu trabalho como um sistema de fluxos, preparando o terreno para automacao.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Resumo -->
-      <section class="mb-10">
-        <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl">
-          <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3>
-          <ul class="space-y-2 m-0 p-0 list-none">
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Todo processo pode ser decomposto em Entrada-Processamento-Saida
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Saia da mentalidade de chat para a mentalidade de sistemas
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Identifique gargalos - onde a automacao tera maior impacto
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              A IA deve executar etapas especificas, nao conversas abertas
-            </li>
-          </ul>
-        </div>
-      </section>
-
-    </article>
-
-    <!-- Navigation -->
-    <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700">
-      <a href="modulo1-alfabetizacao.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-emerald-500 transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Modulo Anterior
-      </a>
-      <a href="modulo3-context.html" class="flex items-center px-6 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
-        Proximo Modulo
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 dark:text-neutral-400 text-sm">
-        FIA 2026 - Trilha 1: Introducao - Modulo 2: Pensamento em Sistemas
-      </p>
-      <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    // Theme Toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.prose h2{margin-top:2rem;margin-bottom:1rem}.prose h3{margin-top:1.5rem;margin-bottom:.75rem}.prose p{margin-bottom:1rem}.prose ul{margin-bottom:1rem;padding-left:1.5rem}.prose li{margin-bottom:.5rem}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors"> <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> <span>Voltar para Modulos</span> </a> <div class="flex items-center space-x-4"> <span class="text-emerald-500 font-semibold hidden sm:block">Modulo 02</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">Arckhé</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="mb-12"> <div class="flex items-center gap-4 mb-6"> <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">02</div> <div> <span class="text-emerald-500 font-semibold text-sm">TRILHA 1 - INTRODUCAO</span> <h1 class="text-3xl sm:text-4xl font-bold">Pensamento em Sistemas</h1> </div> </div> <p class="text-xl text-neutral-600 dark:text-neutral-400">A Saida do "Chat" - Pare de conversar e comece a construir fluxos.</p> </div> <article class="prose prose-lg dark:prose-invert max-w-none"> <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800 mb-8"> <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0"> O erro mais comum de quem comeca em IA e ficar preso na interface de chat. Para automacao, precisamos pensar em <strong>fluxos e sistemas</strong>. Quase todo processo de negocio pode ser decomposto em um modelo simples, que e a base de toda automacao. </p> </div> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span> O Modelo Entrada-Processamento-Saida </h2> <p class="text-neutral-600 dark:text-neutral-400 mb-6">O modelo mental que usaremos em todo o curso e simples e poderoso:</p> <div class="bg-white dark:bg-neutral-800 p-6 rounded-2xl border border-neutral-200 dark:border-neutral-700 shadow-sm mb-6"> <div class="grid md:grid-cols-3 gap-4"> <div class="text-center"> <div class="w-20 h-20 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3"> <svg class="w-10 h-10 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path> </svg> </div> <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">ENTRADA</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">O que inicia o processo?</p> <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Email, formulario, mensagem WhatsApp</p> </div> <div class="text-center relative"> <div class="hidden md:block absolute top-10 -left-4 w-8"> <svg class="w-8 h-8 text-neutral-300 dark:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </div> <div class="w-20 h-20 bg-emerald-100 dark:bg-emerald-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3"> <svg class="w-10 h-10 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> </svg> </div> <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">PROCESSAMENTO</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">Que decisoes e transformacoes?</p> <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Classificar, resumir, extrair dados</p> <div class="hidden md:block absolute top-10 -right-4 w-8"> <svg class="w-8 h-8 text-neutral-300 dark:text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </div> </div> <div class="text-center"> <div class="w-20 h-20 bg-purple-100 dark:bg-purple-900/30 rounded-2xl flex items-center justify-center mx-auto mb-3"> <svg class="w-10 h-10 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path> </svg> </div> <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">SAIDA</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">Qual e o resultado final?</p> <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-1 m-0">Resposta enviada, tarefa criada, planilha atualizada</p> </div> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span> Saindo da Mentalidade de Chat </h2> <div class="bg-gradient-to-r from-red-50 to-emerald-50 dark:from-red-900/20 dark:to-emerald-900/20 p-6 rounded-2xl mb-6"> <div class="grid md:grid-cols-2 gap-6"> <div class="text-center"> <div class="w-12 h-12 bg-red-200 dark:bg-red-800 rounded-full flex items-center justify-center mx-auto mb-3"> <svg class="w-6 h-6 text-red-600 dark:text-red-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path> </svg> </div> <h4 class="font-bold text-red-600 dark:text-red-400 mb-2">Mentalidade de Chat</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">"Vou conversar com a IA e ver o que ela me diz"</p> <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-2 m-0">Manual, inconsistente, demorado</p> </div> <div class="text-center"> <div class="w-12 h-12 bg-emerald-200 dark:bg-emerald-800 rounded-full flex items-center justify-center mx-auto mb-3"> <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> </div> <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Mentalidade de Sistema</h4> <p class="text-sm text-neutral-600 dark:text-neutral-400 m-0">"Vou desenhar um fluxo onde a IA executa uma etapa especifica"</p> <p class="text-xs text-neutral-500 dark:text-neutral-500 mt-2 m-0">Automatico, consistente, escalavel</p> </div> </div> </div> <div class="bg-emerald-100 dark:bg-emerald-900/30 p-5 rounded-xl border-l-4 border-emerald-500"> <p class="font-semibold text-emerald-700 dark:text-emerald-400 m-0">Principio Norteador:</p> <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-2">Pare de pensar em "conversar com a IA" e comece a pensar em "desenhar um fluxo onde a IA executa uma etapa especifica".</p> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span> Exemplo: Resposta a Orcamentos </h2> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"> <h4 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Processo: Responder pedidos de orcamento</h4> <div class="space-y-4"> <div class="flex items-start"> <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <span class="font-bold text-blue-600 dark:text-blue-400">E</span> </div> <div> <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Entrada</h5> <p class="text-neutral-600 dark:text-neutral-400 m-0">Email do cliente pedindo orcamento para servico X</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <span class="font-bold text-emerald-600 dark:text-emerald-400">P</span> </div> <div> <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Processamento</h5> <ul class="text-neutral-600 dark:text-neutral-400 m-0 pl-4"> <li>Extrair informacoes do email (servico, quantidade, prazo)</li> <li>Consultar tabela de precos</li> <li>Gerar proposta personalizada</li> </ul> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <span class="font-bold text-purple-600 dark:text-purple-400">S</span> </div> <div> <h5 class="font-semibold text-neutral-900 dark:text-neutral-100">Saida</h5> <p class="text-neutral-600 dark:text-neutral-400 m-0">Email de resposta com orcamento formatado + registro na planilha de leads</p> </div> </div> </div> <div class="mt-6 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-lg border-l-4 border-amber-500"> <p class="font-semibold text-amber-700 dark:text-amber-400 m-0">Gargalo Identificado:</p> <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-1">O processamento manual e lento e propenso a erros de calculo ou esquecimento de detalhes.</p> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span> Exercicio Pratico </h2> <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-2xl text-white shadow-xl"> <h3 class="text-xl font-bold mb-4 text-white">Mapeie seu proprio processo</h3> <div class="space-y-4"> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span> <p class="m-0">Escolha um processo simples do seu dia a dia (ex: responder a um pedido de orcamento, agendar uma reuniao, processar um pedido).</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span> <p class="m-0">Descreva em bullets: Qual e a <strong>Entrada</strong>? Quais sao as etapas do <strong>Processamento</strong>? Qual e a <strong>Saida</strong> esperada?</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span> <p class="m-0">Identifique o maior <strong>Gargalo</strong>: Onde o processo e mais lento ou mais propenso a erros?</p> </div> </div> <div class="mt-6 p-4 bg-white/10 rounded-xl"> <p class="text-sm m-0"><strong>Objetivo:</strong> Este exercicio ajuda voce a ver seu trabalho como um sistema de fluxos, preparando o terreno para automacao.</p> </div> </div> </section> <section class="mb-10"> <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl"> <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3> <ul class="space-y-2 m-0 p-0 list-none"> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Todo processo pode ser decomposto em Entrada-Processamento-Saida </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Saia da mentalidade de chat para a mentalidade de sistemas </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Identifique gargalos - onde a automacao tera maior impacto </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> A IA deve executar etapas especificas, nao conversas abertas </li> </ul> </div> </section> </article> <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700"> <a href="modulo1-alfabetizacao.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-emerald-500 transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Modulo Anterior </a> <a href="modulo3-context.html" class="flex items-center px-6 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-600 transition-colors"> Proximo Modulo <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </main> <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 dark:text-neutral-400 text-sm"> FIA 2026 - Trilha 1: Introducao - Modulo 2: Pensamento em Sistemas </p> <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">Arckhé</a></p> </div> </footer> <script> // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -386,7 +63,45 @@
         document.documentElement.classList.add('dark');
         localStorage.setItem('color-theme', 'dark');
       }
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

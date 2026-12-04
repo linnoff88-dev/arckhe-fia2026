@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulos - Trilha 2: Fundamentos | FIA 2026</title>
-  <meta name="description" content="Modulos da Trilha 2 - Context Engineering na Pratica, RAG Pratico, Primeira Automacao e Resultados de Negocio">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulos - Trilha 2: Fundamentos | FIA 2026</title> <meta name="description" content="Modulos da Trilha 2 - Context Engineering na Pratica, RAG Pratico, Primeira Automacao e Resultados de Negocio"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -18,736 +39,7 @@
           }
         }
       }
-    }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-
-    .module-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .module-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
-    }
-
-    .topic-button {
-      transition: all 0.2s ease;
-    }
-    .topic-button:hover {
-      background-color: rgba(59, 130, 246, 0.1);
-    }
-
-    .topic-arrow {
-      transition: transform 0.3s ease;
-    }
-    .topic-arrow.rotate-180 {
-      transform: rotate(180deg);
-    }
-
-    .topic-content {
-      animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 100;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0,0,0,0.7);
-      backdrop-filter: blur(4px);
-    }
-    .modal.active {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-content {
-      background-color: white;
-      margin: auto;
-      width: 90%;
-      max-width: 900px;
-      max-height: 90vh;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-    }
-    .dark .modal-content {
-      background-color: #1f2937;
-    }
-    .modal-header {
-      padding: 1.5rem 2rem;
-      border-bottom: 1px solid #e5e7eb;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .dark .modal-header {
-      border-bottom-color: #374151;
-    }
-    .modal-body {
-      padding: 2rem;
-      overflow-y: auto;
-      max-height: calc(90vh - 80px);
-    }
-    .close-modal {
-      color: #9ca3af;
-      font-size: 2rem;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1;
-    }
-    .close-modal:hover {
-      color: #ef4444;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen">
-
-  <!-- Navegacao -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center space-x-3">
-          <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            FIA 2026
-          </a>
-          <span class="text-neutral-300 dark:text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sm text-sky-500 hover:text-sky-400 transition-colors font-medium">ARCKHÉ AI</a>
-        </div>
-
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-6">
-          <a href="../../index.html#trilhas" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a>
-          <a href="../trilha1/modulos.html" class="text-neutral-600 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Trilha 1</a>
-          <a href="../trilha2/modulos.html" class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-500">Trilha 2</a>
-          <a href="../trilha3/modulos.html" class="text-neutral-600 dark:text-neutral-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Trilha 3</a>
-
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <div class="md:hidden flex items-center space-x-2">
-          <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg class="w-5 h-5 text-neutral-700 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path>
-            </svg>
-          </button>
-          <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4">
-        <div class="flex flex-col space-y-2">
-          <a href="../../index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Inicio</a>
-          <a href="../trilha1/modulos.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 1 - Introducao</a>
-          <a href="../trilha2/modulos.html" class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-semibold">Trilha 2 - Fundamentos</a>
-          <a href="../trilha3/modulos.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 3 - Avancado</a>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="text-center mb-12">
-      <span class="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold mb-4">
-        TRILHA 2 - FUNDAMENTOS
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-4">Modulos da Trilha</h1>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400">
-        4 modulos para construir sua primeira automacao
-      </p>
-    </div>
-
-    <!-- Modulo 1 -->
-    <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-      <div class="flex items-center mb-4">
-        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">01</div>
-        <div>
-          <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Context Engineering na Pratica</h2>
-          <p class="text-neutral-500 dark:text-neutral-400 text-sm">Estruturando Contexto Profissional</p>
-        </div>
-        <div class="ml-auto flex items-center space-x-2">
-          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span>
-        </div>
-      </div>
-
-      <!-- Topicos Expansiveis -->
-      <div class="space-y-2 mb-6">
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto Global</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Informacoes sobre sua empresa, produtos, tom de voz que devem ser constantes.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Somos uma consultoria de IA focada em PMEs. Tom profissional mas acessivel."</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto de Funcao</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O papel especifico da IA naquela automacao.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> "Agente de triagem de suporte", "Gerador de propostas", "Classificador de emails".</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto de Tarefa</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O objetivo imediato daquela execucao especifica.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> "Analisar este email", "Responder a esta pergunta", "Classificar este ticket".</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Exercicio: CONTEXTO_GLOBAL.md</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 1:</strong> Crie um documento chamado CONTEXTO_GLOBAL.md</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 2:</strong> Crie secoes para: Sobre a Empresa, Produtos/Servicos, Publico-Alvo, Tom de Comunicacao, Regras Importantes</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Resultado:</strong> Este documento sera a "personalidade" da sua IA em todas as automacoes.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Botoes de Acao -->
-      <div class="flex flex-wrap gap-3">
-        <button onclick="openModal('modal-m1')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-          </svg>
-          Ver em Modal
-        </button>
-        <a href="conteudo/modulo1-context-pratica.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          Pagina Completa
-        </a>
-      </div>
-    </div>
-
-    <!-- Modulo 2 -->
-    <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-      <div class="flex items-center mb-4">
-        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">02</div>
-        <div>
-          <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">RAG Pratico</h2>
-          <p class="text-neutral-500 dark:text-neutral-400 text-sm">Memoria que Funciona</p>
-        </div>
-        <div class="ml-auto flex items-center space-x-2">
-          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span>
-        </div>
-      </div>
-
-      <div class="space-y-2 mb-6">
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Chunking Inteligente</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Quebrar documentos em pedacos logicos e autocontidos.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> Um chunk pode ser um paragrafo, uma secao de FAQ ou uma politica especifica.</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Metadados e etiquetas</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que sao:</strong> Etiquetas que ajudam a filtrar e priorizar informacao.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> tipo: preco, produto: curso_ia, validade: 2026-12-31</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Busca Hibrida e Semantica</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Recuperacao que usa semelhanca semantica, nao apenas palavras-chave.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Quanto custa aprender IA?" encontra chunk sobre "Precos do curso de Automacao".</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Regra de Fallback</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Sistema instruido a admitir quando nao encontra informacao.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Regra:</strong> "Diga 'Nao encontrei a informacao na base de conhecimento' em vez de inventar."</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <button onclick="openModal('modal-m2')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-          </svg>
-          Ver em Modal
-        </button>
-        <a href="conteudo/modulo2-rag-pratico.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          Pagina Completa
-        </a>
-      </div>
-    </div>
-
-    <!-- Modulo 3 -->
-    <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-      <div class="flex items-center mb-4">
-        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">03</div>
-        <div>
-          <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Primeira Automacao Real</h2>
-          <p class="text-neutral-500 dark:text-neutral-400 text-sm">Make/n8n na Pratica</p>
-        </div>
-        <div class="ml-auto flex items-center space-x-2">
-          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span>
-        </div>
-      </div>
-
-      <div class="space-y-2 mb-6">
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Gatilho (Trigger)</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O evento que inicia o fluxo de automacao.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> Novo email, nova linha no Google Sheets, webhook recebido, formulario preenchido.</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Processamento com IA</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Bloco onde a IA processa os dados usando seu Prompt Mestre.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> Classificar email em Comercial/Suporte/Outro, extrair nome e email do remetente.</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Saida Condicional</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Diferentes acoes baseadas no resultado da IA.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-1"><strong class="text-blue-600">Se Comercial:</strong> Notificar Slack de vendas + adicionar ao CRM</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-1"><strong class="text-blue-600">Se Suporte:</strong> Criar ticket no help desk</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Se Outro:</strong> Enviar para triagem manual</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Exercicio: Construa sua automacao</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 1:</strong> Crie conta gratuita no Make.com ou n8n.io</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 2:</strong> Construa automacao com 3 blocos: Gatilho, IA, Saida</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Passo 3:</strong> Teste! Envie email ou preencha formulario e veja rodar.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <button onclick="openModal('modal-m3')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-          </svg>
-          Ver em Modal
-        </button>
-        <a href="conteudo/modulo3-automacao.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          Pagina Completa
-        </a>
-      </div>
-    </div>
-
-    <!-- Modulo 4 -->
-    <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-      <div class="flex items-center mb-4">
-        <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">04</div>
-        <div>
-          <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Resultado de Negocio</h2>
-          <p class="text-neutral-500 dark:text-neutral-400 text-sm">Conectando a Metricas</p>
-        </div>
-        <div class="ml-auto flex items-center space-x-2">
-          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span>
-        </div>
-      </div>
-
-      <div class="space-y-2 mb-6">
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Principio do Cachorro abanando o rabo</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Principio:</strong> O negocio deve guiar a escolha da tecnologia, nao o contrario.</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Aviso:</strong> Nao siga a ferramenta da moda; resolva um problema real.</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Identifique o Gargalo</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Pergunta:</strong> Qual problema sua automacao resolve?</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Demora de 12 horas para responder a um novo lead"</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Defina a Metrica</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Pergunta:</strong> Como voce medira o sucesso?</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Reduzir tempo de primeira resposta para menos de 15 minutos"</p>
-          </div>
-        </div>
-
-        <div class="topic-item">
-          <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left">
-            <span class="font-medium text-neutral-800 dark:text-neutral-200">Linha de Base e Meta</span>
-            <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-          <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Linha de Base:</strong> Meca a metrica ANTES da automacao (ex: "tempo medio atual: 8 horas")</p>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Meta:</strong> Defina objetivo claro (ex: "atingir 10 minutos em 30 dias")</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <button onclick="openModal('modal-m4')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-          </svg>
-          Ver em Modal
-        </button>
-        <a href="conteudo/modulo4-resultado.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors">
-          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          Pagina Completa
-        </a>
-      </div>
-    </div>
-
-    <!-- CTA -->
-    <div class="text-center mt-12">
-      <a href="index.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Voltar para Trilha 2
-      </a>
-    </div>
-
-  </main>
-
-  <!-- MODAIS -->
-
-  <!-- Modal Modulo 1 -->
-  <div id="modal-m1" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">01 - Context Engineering na Pratica</h2>
-        <button class="close-modal" onclick="closeModal('modal-m1')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Um contexto bem gerenciado e a diferenca entre um assistente generico e um especialista que entende o seu mundo.</p>
-          <div class="flex gap-3 flex-wrap">
-            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-semibold">4 topicos</span>
-            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-semibold">Pratico</span>
-          </div>
-        </div>
-
-        <div class="space-y-4">
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto Global</h4>
-              <p class="text-sm text-neutral-700 dark:text-neutral-300">Empresa, produtos, tom de voz</p>
-            </div>
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto de Funcao</h4>
-              <p class="text-sm text-neutral-700 dark:text-neutral-300">Papel especifico da IA</p>
-            </div>
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto de Tarefa</h4>
-              <p class="text-sm text-neutral-700 dark:text-neutral-300">Objetivo imediato</p>
-            </div>
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-              <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Memoria (RAG)</h4>
-              <p class="text-sm text-neutral-700 dark:text-neutral-300">Base de conhecimento</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 text-center">
-          <a href="conteudo/modulo1-context-pratica.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-            Ver Conteudo Completo
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Modulo 2 -->
-  <div id="modal-m2" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">02 - RAG Pratico</h2>
-        <button class="close-modal" onclick="closeModal('modal-m2')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">O segredo de um bom RAG nao esta apenas em ter a informacao, mas em como ela e estruturada e recuperada.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-l-4 border-blue-500">
-            <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Principios de RAG Eficaz</h4>
-            <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
-              <li>* Chunking Inteligente - pedacos logicos e autocontidos</li>
-              <li>* Metadados - etiquetas para filtrar e priorizar</li>
-              <li>* Busca Hibrida - semantica + palavras-chave</li>
-              <li>* Regra de Fallback - admitir quando nao sabe</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="mt-6 text-center">
-          <a href="conteudo/modulo2-rag-pratico.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-            Ver Conteudo Completo
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Modulo 3 -->
-  <div id="modal-m3" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">03 - Primeira Automacao Real</h2>
-        <button class="close-modal" onclick="closeModal('modal-m3')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Vamos construir um fluxo de automacao que resolve um problema real usando Make.com ou n8n.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-l-4 border-blue-500">
-            <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Estrutura da Automacao</h4>
-            <div class="grid grid-cols-3 gap-2 mt-2">
-              <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs">
-                <div class="font-bold text-blue-600">Gatilho</div>
-                <div class="text-neutral-600 dark:text-neutral-400">O que inicia</div>
-              </div>
-              <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs">
-                <div class="font-bold text-emerald-600">IA</div>
-                <div class="text-neutral-600 dark:text-neutral-400">Processa</div>
-              </div>
-              <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs">
-                <div class="font-bold text-purple-600">Saida</div>
-                <div class="text-neutral-600 dark:text-neutral-400">Resultado</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-6 text-center">
-          <a href="conteudo/modulo3-automacao.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-            Ver Conteudo Completo
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Modulo 4 -->
-  <div id="modal-m4" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">04 - Resultado de Negocio</h2>
-        <button class="close-modal" onclick="closeModal('modal-m4')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <div class="mb-6">
-          <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Uma automacao de negocio resolve um gargalo e tem uma metrica. Automacao pela automacao e apenas um hobby.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg border-l-4 border-amber-500">
-            <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2">Framework de Sucesso</h4>
-            <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-              <li><strong>1. Gargalo:</strong> Qual problema resolve?</li>
-              <li><strong>2. Metrica:</strong> Como medir sucesso?</li>
-              <li><strong>3. Linha de Base:</strong> Situacao atual</li>
-              <li><strong>4. Meta:</strong> Objetivo claro com prazo</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="mt-6 text-center">
-          <a href="conteudo/modulo4-resultado.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-            Ver Conteudo Completo
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 dark:text-neutral-400 text-sm">
-        FIA 2026 - Trilha 2: Fundamentos - Modulos
-      </p>
-      <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    // Theme Toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.module-card{transition:all .3s cubic-bezier(.4, 0, .2, 1)}.module-card:hover{transform:translateY(-4px);box-shadow:0 0 30px rgba(59,130,246,.15)}.topic-button{transition:all .2s ease}.topic-button:hover{background-color:rgba(59,130,246,.1)}.topic-arrow{transition:transform .3s ease}.topic-arrow.rotate-180{transform:rotate(180deg)}.topic-content{animation:fadeIn .3s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}.modal{display:none;position:fixed;z-index:100;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.7);backdrop-filter:blur(4px)}.modal.active{display:flex;align-items:center;justify-content:center}.modal-content{background-color:#fff;margin:auto;width:90%;max-width:900px;max-height:90vh;border-radius:1rem;overflow:hidden;box-shadow:0 25px 50px rgba(0,0,0,.3)}.dark .modal-content{background-color:#1f2937}.modal-header{padding:1.5rem 2rem;border-bottom:1px solid #e5e7eb;display:flex;justify-content:space-between;align-items:center}.dark .modal-header{border-bottom-color:#374151}.modal-body{padding:2rem;overflow-y:auto;max-height:calc(90vh - 80px)}.close-modal{color:#9ca3af;font-size:2rem;font-weight:700;cursor:pointer;line-height:1}.close-modal:hover{color:#ef4444}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center space-x-3"> <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"> FIA 2026 </a> <span class="text-neutral-300 dark:text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sm text-sky-500 hover:text-sky-400 transition-colors font-medium">Arckhé</a> </div> <div class="hidden md:flex items-center space-x-6"> <a href="../../index.html#trilhas" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a> <a href="../trilha1/modulos.html" class="text-neutral-600 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Trilha 1</a> <a href="../trilha2/modulos.html" class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-500">Trilha 2</a> <a href="../trilha3/modulos.html" class="text-neutral-600 dark:text-neutral-300 hover:text-purple-600 dark:hover:text-purple-400 transition-colors">Trilha 3</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> <div class="md:hidden flex items-center space-x-2"> <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg class="w-5 h-5 text-neutral-700 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg> </button> <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700"> <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> </div> </div> <div id="mobile-menu" class="hidden md:hidden pb-4"> <div class="flex flex-col space-y-2"> <a href="../../index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Inicio</a> <a href="../trilha1/modulos.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 1 - Introducao</a> <a href="../trilha2/modulos.html" class="px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-semibold">Trilha 2 - Fundamentos</a> <a href="../trilha3/modulos.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 3 - Avancado</a> </div> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="text-center mb-12"> <span class="inline-block px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold mb-4"> TRILHA 2 - FUNDAMENTOS </span> <h1 class="text-4xl sm:text-5xl font-bold mb-4">Modulos da Trilha</h1> <p class="text-xl text-neutral-600 dark:text-neutral-400"> 4 modulos para construir sua primeira automacao </p> </div> <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg"> <div class="flex items-center mb-4"> <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">01</div> <div> <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Context Engineering na Pratica</h2> <p class="text-neutral-500 dark:text-neutral-400 text-sm">Estruturando Contexto Profissional</p> </div> <div class="ml-auto flex items-center space-x-2"> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span> </div> </div> <div class="space-y-2 mb-6"> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto Global</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Informacoes sobre sua empresa, produtos, tom de voz que devem ser constantes.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Somos uma consultoria de IA focada em PMEs. Tom profissional mas acessivel."</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto de Funcao</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O papel especifico da IA naquela automacao.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> "Agente de triagem de suporte", "Gerador de propostas", "Classificador de emails".</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Contexto de Tarefa</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O objetivo imediato daquela execucao especifica.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> "Analisar este email", "Responder a esta pergunta", "Classificar este ticket".</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Exercicio: CONTEXTO_GLOBAL.md</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 1:</strong> Crie um documento chamado CONTEXTO_GLOBAL.md</p> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 2:</strong> Crie secoes para: Sobre a Empresa, Produtos/Servicos, Publico-Alvo, Tom de Comunicacao, Regras Importantes</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Resultado:</strong> Este documento sera a "personalidade" da sua IA em todas as automacoes.</p> </div> </div> </div> <div class="flex flex-wrap gap-3"> <button onclick="openModal('modal-m1')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path> </svg> Ver em Modal </button> <a href="conteudo/modulo1-context-pratica.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path> </svg> Pagina Completa </a> </div> </div> <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg"> <div class="flex items-center mb-4"> <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">02</div> <div> <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">RAG Pratico</h2> <p class="text-neutral-500 dark:text-neutral-400 text-sm">Memoria que Funciona</p> </div> <div class="ml-auto flex items-center space-x-2"> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span> </div> </div> <div class="space-y-2 mb-6"> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Chunking Inteligente</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Quebrar documentos em pedacos logicos e autocontidos.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> Um chunk pode ser um paragrafo, uma secao de FAQ ou uma politica especifica.</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Metadados e etiquetas</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que sao:</strong> Etiquetas que ajudam a filtrar e priorizar informacao.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> tipo: preco, produto: curso_ia, validade: 2026-12-31</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Busca Hibrida e Semantica</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Recuperacao que usa semelhanca semantica, nao apenas palavras-chave.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Quanto custa aprender IA?" encontra chunk sobre "Precos do curso de Automacao".</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Regra de Fallback</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Sistema instruido a admitir quando nao encontra informacao.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Regra:</strong> "Diga 'Nao encontrei a informacao na base de conhecimento' em vez de inventar."</p> </div> </div> </div> <div class="flex flex-wrap gap-3"> <button onclick="openModal('modal-m2')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path> </svg> Ver em Modal </button> <a href="conteudo/modulo2-rag-pratico.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path> </svg> Pagina Completa </a> </div> </div> <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg"> <div class="flex items-center mb-4"> <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">03</div> <div> <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Primeira Automacao Real</h2> <p class="text-neutral-500 dark:text-neutral-400 text-sm">Make/n8n na Pratica</p> </div> <div class="ml-auto flex items-center space-x-2"> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span> </div> </div> <div class="space-y-2 mb-6"> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Gatilho (Trigger)</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> O evento que inicia o fluxo de automacao.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplos:</strong> Novo email, nova linha no Google Sheets, webhook recebido, formulario preenchido.</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Processamento com IA</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Bloco onde a IA processa os dados usando seu Prompt Mestre.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> Classificar email em Comercial/Suporte/Outro, extrair nome e email do remetente.</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Saida Condicional</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">O que e:</strong> Diferentes acoes baseadas no resultado da IA.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-1"><strong class="text-blue-600">Se Comercial:</strong> Notificar Slack de vendas + adicionar ao CRM</p> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-1"><strong class="text-blue-600">Se Suporte:</strong> Criar ticket no help desk</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Se Outro:</strong> Enviar para triagem manual</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Exercicio: Construa sua automacao</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 1:</strong> Crie conta gratuita no Make.com ou n8n.io</p> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Passo 2:</strong> Construa automacao com 3 blocos: Gatilho, IA, Saida</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Passo 3:</strong> Teste! Envie email ou preencha formulario e veja rodar.</p> </div> </div> </div> <div class="flex flex-wrap gap-3"> <button onclick="openModal('modal-m3')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path> </svg> Ver em Modal </button> <a href="conteudo/modulo3-automacao.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path> </svg> Pagina Completa </a> </div> </div> <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-6 mb-6 border border-neutral-200 dark:border-neutral-700 shadow-lg"> <div class="flex items-center mb-4"> <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold text-xl mr-4">04</div> <div> <h2 class="text-xl font-bold text-neutral-900 dark:text-neutral-100">Resultado de Negocio</h2> <p class="text-neutral-500 dark:text-neutral-400 text-sm">Conectando a Metricas</p> </div> <div class="ml-auto flex items-center space-x-2"> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">4 topicos</span> </div> </div> <div class="space-y-2 mb-6"> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Principio do Cachorro abanando o rabo</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Principio:</strong> O negocio deve guiar a escolha da tecnologia, nao o contrario.</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Aviso:</strong> Nao siga a ferramenta da moda; resolva um problema real.</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Identifique o Gargalo</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Pergunta:</strong> Qual problema sua automacao resolve?</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Demora de 12 horas para responder a um novo lead"</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Defina a Metrica</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Pergunta:</strong> Como voce medira o sucesso?</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Exemplo:</strong> "Reduzir tempo de primeira resposta para menos de 15 minutos"</p> </div> </div> <div class="topic-item"> <button class="topic-button w-full flex items-center justify-between px-4 py-3 bg-neutral-50 dark:bg-neutral-700/50 rounded-lg text-left"> <span class="font-medium text-neutral-800 dark:text-neutral-200">Linha de Base e Meta</span> <svg class="topic-arrow w-5 h-5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path> </svg> </button> <div class="topic-content hidden mt-2 ml-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500"> <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2"><strong class="text-blue-600">Linha de Base:</strong> Meca a metrica ANTES da automacao (ex: "tempo medio atual: 8 horas")</p> <p class="text-sm text-neutral-700 dark:text-neutral-300"><strong class="text-blue-600">Meta:</strong> Defina objetivo claro (ex: "atingir 10 minutos em 30 dias")</p> </div> </div> </div> <div class="flex flex-wrap gap-3"> <button onclick="openModal('modal-m4')" class="flex items-center px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg font-medium hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path> </svg> Ver em Modal </button> <a href="conteudo/modulo4-resultado.html" class="flex items-center px-4 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600 transition-colors"> <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path> </svg> Pagina Completa </a> </div> </div> <div class="text-center mt-12"> <a href="index.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Voltar para Trilha 2 </a> </div> </main> <div id="modal-m1" class="modal"> <div class="modal-content"> <div class="modal-header"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">01 - Context Engineering na Pratica</h2> <button class="close-modal" onclick="closeModal('modal-m1')">&times;</button> </div> <div class="modal-body"> <div class="mb-6"> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Um contexto bem gerenciado e a diferenca entre um assistente generico e um especialista que entende o seu mundo.</p> <div class="flex gap-3 flex-wrap"> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-semibold">4 topicos</span> <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-semibold">Pratico</span> </div> </div> <div class="space-y-4"> <div class="grid md:grid-cols-2 gap-4"> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto Global</h4> <p class="text-sm text-neutral-700 dark:text-neutral-300">Empresa, produtos, tom de voz</p> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto de Funcao</h4> <p class="text-sm text-neutral-700 dark:text-neutral-300">Papel especifico da IA</p> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Contexto de Tarefa</h4> <p class="text-sm text-neutral-700 dark:text-neutral-300">Objetivo imediato</p> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Memoria (RAG)</h4> <p class="text-sm text-neutral-700 dark:text-neutral-300">Base de conhecimento</p> </div> </div> </div> <div class="mt-6 text-center"> <a href="conteudo/modulo1-context-pratica.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Ver Conteudo Completo <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </div> </div> </div> <div id="modal-m2" class="modal"> <div class="modal-content"> <div class="modal-header"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">02 - RAG Pratico</h2> <button class="close-modal" onclick="closeModal('modal-m2')">&times;</button> </div> <div class="modal-body"> <div class="mb-6"> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">O segredo de um bom RAG nao esta apenas em ter a informacao, mas em como ela e estruturada e recuperada.</p> </div> <div class="space-y-4"> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-l-4 border-blue-500"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Principios de RAG Eficaz</h4> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-1"> <li>* Chunking Inteligente - pedacos logicos e autocontidos</li> <li>* Metadados - etiquetas para filtrar e priorizar</li> <li>* Busca Hibrida - semantica + palavras-chave</li> <li>* Regra de Fallback - admitir quando nao sabe</li> </ul> </div> </div> <div class="mt-6 text-center"> <a href="conteudo/modulo2-rag-pratico.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Ver Conteudo Completo <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </div> </div> </div> <div id="modal-m3" class="modal"> <div class="modal-content"> <div class="modal-header"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">03 - Primeira Automacao Real</h2> <button class="close-modal" onclick="closeModal('modal-m3')">&times;</button> </div> <div class="modal-body"> <div class="mb-6"> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Vamos construir um fluxo de automacao que resolve um problema real usando Make.com ou n8n.</p> </div> <div class="space-y-4"> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border-l-4 border-blue-500"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Estrutura da Automacao</h4> <div class="grid grid-cols-3 gap-2 mt-2"> <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs"> <div class="font-bold text-blue-600">Gatilho</div> <div class="text-neutral-600 dark:text-neutral-400">O que inicia</div> </div> <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs"> <div class="font-bold text-emerald-600">IA</div> <div class="text-neutral-600 dark:text-neutral-400">Processa</div> </div> <div class="bg-white dark:bg-neutral-800 p-2 rounded text-center text-xs"> <div class="font-bold text-purple-600">Saida</div> <div class="text-neutral-600 dark:text-neutral-400">Resultado</div> </div> </div> </div> </div> <div class="mt-6 text-center"> <a href="conteudo/modulo3-automacao.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Ver Conteudo Completo <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </div> </div> </div> <div id="modal-m4" class="modal"> <div class="modal-content"> <div class="modal-header"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">04 - Resultado de Negocio</h2> <button class="close-modal" onclick="closeModal('modal-m4')">&times;</button> </div> <div class="modal-body"> <div class="mb-6"> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">Uma automacao de negocio resolve um gargalo e tem uma metrica. Automacao pela automacao e apenas um hobby.</p> </div> <div class="space-y-4"> <div class="bg-amber-50 dark:bg-amber-900/20 p-4 rounded-lg border-l-4 border-amber-500"> <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2">Framework de Sucesso</h4> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>1. Gargalo:</strong> Qual problema resolve?</li> <li><strong>2. Metrica:</strong> Como medir sucesso?</li> <li><strong>3. Linha de Base:</strong> Situacao atual</li> <li><strong>4. Meta:</strong> Objetivo claro com prazo</li> </ul> </div> </div> <div class="mt-6 text-center"> <a href="conteudo/modulo4-resultado.html" class="inline-flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Ver Conteudo Completo <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </div> </div> </div> <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 dark:text-neutral-400 text-sm"> FIA 2026 - Trilha 2: Fundamentos - Modulos </p> <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">Arckhé</a></p> </div> </footer> <script> // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -852,7 +144,45 @@
           document.body.style.overflow = 'auto';
         });
       }
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

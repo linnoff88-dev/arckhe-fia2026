@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 3: Context Engineering | FIA 2026</title>
-  <meta name="description" content="Context Engineering - De Prompt a Context Engineering. Aprenda a gerenciar o ecossistema de informacoes.">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 3: Context Engineering | FIA 2026</title> <meta name="description" content="Context Engineering - De Prompt a Context Engineering. Aprenda a gerenciar o ecossistema de informacoes."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -18,371 +39,7 @@
           }
         }
       }
-    }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .prose h2 { margin-top: 2rem; margin-bottom: 1rem; }
-    .prose h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; }
-    .prose p { margin-bottom: 1rem; }
-    .prose ul { margin-bottom: 1rem; padding-left: 1.5rem; }
-    .prose li { margin-bottom: 0.5rem; }
-    .code-block {
-      background: #1e293b;
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      font-family: 'Monaco', 'Menlo', monospace;
-      font-size: 0.875rem;
-      overflow-x: auto;
-    }
-    .code-block .comment { color: #6b7280; }
-    .code-block .keyword { color: #10b981; }
-    .code-block .string { color: #AA85B1; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen">
-
-  <!-- Navegacao -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          <span>Voltar para Modulos</span>
-        </a>
-        <div class="flex items-center space-x-4">
-          <span class="text-emerald-500 font-semibold hidden sm:block">Modulo 03</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">ARCKHÉ AI</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="mb-12">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">03</div>
-        <div>
-          <span class="text-emerald-500 font-semibold text-sm">TRILHA 1 - INTRODUCAO</span>
-          <h1 class="text-3xl sm:text-4xl font-bold">Context Engineering</h1>
-        </div>
-      </div>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400">De Prompt a Context Engineering - Gerencie todo o ecossistema de informacoes.</p>
-    </div>
-
-    <!-- Content -->
-    <article class="prose prose-lg dark:prose-invert max-w-none">
-
-      <!-- Intro Box -->
-      <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800 mb-8">
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0">
-          <strong>Prompt Engineering</strong> e a arte de escrever instrucoes claras para a IA executar uma tarefa unica. <strong>Context Engineering</strong> e a ciencia de projetar sistemas que fornecem a IA a informacao certa, no momento certo, de forma continua.
-        </p>
-      </div>
-
-      <!-- Diferenca -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span>
-          Prompt vs Context Engineering
-        </h2>
-
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-          <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-xl">
-            <div class="w-12 h-12 bg-neutral-200 dark:bg-neutral-700 rounded-lg flex items-center justify-center mb-4">
-              <svg class="w-6 h-6 text-neutral-600 dark:text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-              </svg>
-            </div>
-            <h4 class="font-bold text-neutral-700 dark:text-neutral-300 mb-2">Prompt Engineering</h4>
-            <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Arte de escrever instrucoes para uma <strong>tarefa unica</strong>. Foco em como formular o pedido.</p>
-            <div class="mt-4 text-xs text-neutral-500">Escopo: Uma conversa, um pedido</div>
-          </div>
-
-          <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-xl border-2 border-emerald-300 dark:border-emerald-700">
-            <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center mb-4">
-              <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-              </svg>
-            </div>
-            <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-2">Context Engineering</h4>
-            <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Ciencia de projetar <strong>sistemas</strong> que fornecem info certa, no momento certo, continuamente.</p>
-            <div class="mt-4 text-xs text-emerald-600 dark:text-emerald-400">Escopo: Todo o ecossistema de dados</div>
-          </div>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-xl border-l-4 border-blue-500">
-          <p class="text-neutral-700 dark:text-neutral-300 m-0">Para automacao, o prompt e apenas uma parte do contexto. A verdadeira habilidade esta em gerenciar <strong>todo o ecossistema de informacoes</strong> que a IA acessa.</p>
-        </div>
-      </section>
-
-      <!-- Estrutura do Prompt -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span>
-          Estrutura de um Prompt Fundamental
-        </h2>
-
-        <p class="text-neutral-600 dark:text-neutral-400 mb-4">Um bom prompt serve como um "manual de instrucoes" para a IA. Uma estrutura robusta inclui:</p>
-
-        <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden">
-          <div class="code-block text-white">
-            <div class="mb-4">
-              <span class="keyword"># PAPEL</span><br>
-              <span class="string">"Voce e um assistente de marketing especializado em midias sociais."</span>
-            </div>
-            <div class="mb-4">
-              <span class="keyword"># OBJETIVO</span><br>
-              <span class="string">"Seu objetivo e criar tres opcoes de posts para o Instagram."</span>
-            </div>
-            <div class="mb-4">
-              <span class="keyword"># CONTEXTO</span><br>
-              <span class="string">"O post e sobre o lancamento de um novo curso de IA.<br>O publico-alvo sao gestores de pequenas empresas."</span>
-            </div>
-            <div class="mb-4">
-              <span class="keyword"># RESTRICOES</span><br>
-              <span class="string">"Nao use girias. Mantenha tom profissional, mas acessivel.<br>Cada post deve ter no maximo 280 caracteres."</span>
-            </div>
-            <div>
-              <span class="keyword"># FORMATO</span><br>
-              <span class="string">"Responda com uma lista numerada, onde cada item e uma opcao de post."</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-5 gap-3 mt-6">
-          <div class="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg text-center">
-            <div class="font-bold text-purple-700 dark:text-purple-400 text-sm">Papel</div>
-            <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Quem e a IA</div>
-          </div>
-          <div class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-lg text-center">
-            <div class="font-bold text-blue-700 dark:text-blue-400 text-sm">Objetivo</div>
-            <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">O que fazer</div>
-          </div>
-          <div class="bg-emerald-100 dark:bg-emerald-900/30 p-3 rounded-lg text-center">
-            <div class="font-bold text-emerald-700 dark:text-emerald-400 text-sm">Contexto</div>
-            <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Info relevante</div>
-          </div>
-          <div class="bg-red-100 dark:bg-red-900/30 p-3 rounded-lg text-center">
-            <div class="font-bold text-red-700 dark:text-red-400 text-sm">Restricoes</div>
-            <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">O que evitar</div>
-          </div>
-          <div class="bg-amber-100 dark:bg-amber-900/30 p-3 rounded-lg text-center">
-            <div class="font-bold text-amber-700 dark:text-amber-400 text-sm">Formato</div>
-            <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Como entregar</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Tipos de Contexto -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span>
-          Tipos de Contexto
-        </h2>
-
-        <p class="text-neutral-600 dark:text-neutral-400 mb-4">Em sistemas mais avancados, o contexto vai muito alem do prompt:</p>
-
-        <div class="space-y-4">
-          <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start">
-            <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-              <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-neutral-900 dark:text-neutral-100">System Instructions</h4>
-              <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Instrucoes de sistema que definem comportamento base. Persistem durante toda a conversa.</p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start">
-            <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-              <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Conversation History</h4>
-              <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Historico da conversa e preferencias do usuario. Permite continuidade e personalizacao.</p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start">
-            <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-              <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Retrieved Information (RAG)</h4>
-              <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Documentos e dados recuperados de bases de conhecimento. A "memoria externa" da IA.</p>
-            </div>
-          </div>
-
-          <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start">
-            <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-              <svg class="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Available Tools</h4>
-              <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Ferramentas e definicoes disponiveis para a IA usar. Permitem acoes no mundo real.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Exercicio Pratico -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span>
-          Exercicio Pratico
-        </h2>
-
-        <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-2xl text-white shadow-xl">
-          <h3 class="text-xl font-bold mb-4 text-white">Crie seu Prompt Mestre</h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span>
-              <p class="m-0">Pegue a tarefa que voce mapeou no Modulo 2 (Entrada-Processamento-Saida).</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span>
-              <p class="m-0">Escreva um <strong>"Prompt Mestre"</strong> para a etapa de "Processamento" que voce identificou.</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span>
-              <p class="m-0">Use a estrutura: <strong>Papel + Objetivo + Contexto + Restricoes + Formato</strong>.</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span>
-              <p class="m-0">Teste o prompt e refine baseado nos resultados.</p>
-            </div>
-          </div>
-
-          <div class="mt-6 p-4 bg-white/10 rounded-xl">
-            <p class="text-sm m-0"><strong>Objetivo:</strong> Criar um prompt reutilizavel que pode ser usado em automacoes futuras.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Resumo -->
-      <section class="mb-10">
-        <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl">
-          <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3>
-          <ul class="space-y-2 m-0 p-0 list-none">
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Context Engineering vai alem do prompt - gerencia todo o ecossistema
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Estrutura: Papel + Objetivo + Contexto + Restricoes + Formato
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Existem multiplos tipos de contexto alem do prompt
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Prompts bem estruturados sao reutilizaveis em automacoes
-            </li>
-          </ul>
-        </div>
-      </section>
-
-    </article>
-
-    <!-- Navigation -->
-    <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700">
-      <a href="modulo2-sistemas.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-emerald-500 transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Modulo Anterior
-      </a>
-      <a href="modulo4-memoria.html" class="flex items-center px-6 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
-        Proximo Modulo
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 dark:text-neutral-400 text-sm">
-        FIA 2026 - Trilha 1: Introducao - Modulo 3: Context Engineering
-      </p>
-      <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    // Theme Toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.prose h2{margin-top:2rem;margin-bottom:1rem}.prose h3{margin-top:1.5rem;margin-bottom:.75rem}.prose p{margin-bottom:1rem}.prose ul{margin-bottom:1rem;padding-left:1.5rem}.prose li{margin-bottom:.5rem}.code-block{background:#1e293b;border-radius:.75rem;padding:1.5rem;font-family:Monaco,Menlo,monospace;font-size:.875rem;overflow-x:auto}.code-block .comment{color:#6b7280}.code-block .keyword{color:#10b981}.code-block .string{color:#aa85b1}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors"> <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> <span>Voltar para Modulos</span> </a> <div class="flex items-center space-x-4"> <span class="text-emerald-500 font-semibold hidden sm:block">Modulo 03</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">Arckhé</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="mb-12"> <div class="flex items-center gap-4 mb-6"> <div class="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">03</div> <div> <span class="text-emerald-500 font-semibold text-sm">TRILHA 1 - INTRODUCAO</span> <h1 class="text-3xl sm:text-4xl font-bold">Context Engineering</h1> </div> </div> <p class="text-xl text-neutral-600 dark:text-neutral-400">De Prompt a Context Engineering - Gerencie todo o ecossistema de informacoes.</p> </div> <article class="prose prose-lg dark:prose-invert max-w-none"> <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-800 mb-8"> <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0"> <strong>Prompt Engineering</strong> e a arte de escrever instrucoes claras para a IA executar uma tarefa unica. <strong>Context Engineering</strong> e a ciencia de projetar sistemas que fornecem a IA a informacao certa, no momento certo, de forma continua. </p> </div> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span> Prompt vs Context Engineering </h2> <div class="grid md:grid-cols-2 gap-6 mb-6"> <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-xl"> <div class="w-12 h-12 bg-neutral-200 dark:bg-neutral-700 rounded-lg flex items-center justify-center mb-4"> <svg class="w-6 h-6 text-neutral-600 dark:text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path> </svg> </div> <h4 class="font-bold text-neutral-700 dark:text-neutral-300 mb-2">Prompt Engineering</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Arte de escrever instrucoes para uma <strong>tarefa unica</strong>. Foco em como formular o pedido.</p> <div class="mt-4 text-xs text-neutral-500">Escopo: Uma conversa, um pedido</div> </div> <div class="bg-emerald-50 dark:bg-emerald-900/20 p-6 rounded-xl border-2 border-emerald-300 dark:border-emerald-700"> <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-800 rounded-lg flex items-center justify-center mb-4"> <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path> </svg> </div> <h4 class="font-bold text-emerald-700 dark:text-emerald-400 mb-2">Context Engineering</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Ciencia de projetar <strong>sistemas</strong> que fornecem info certa, no momento certo, continuamente.</p> <div class="mt-4 text-xs text-emerald-600 dark:text-emerald-400">Escopo: Todo o ecossistema de dados</div> </div> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-5 rounded-xl border-l-4 border-blue-500"> <p class="text-neutral-700 dark:text-neutral-300 m-0">Para automacao, o prompt e apenas uma parte do contexto. A verdadeira habilidade esta em gerenciar <strong>todo o ecossistema de informacoes</strong> que a IA acessa.</p> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span> Estrutura de um Prompt Fundamental </h2> <p class="text-neutral-600 dark:text-neutral-400 mb-4">Um bom prompt serve como um "manual de instrucoes" para a IA. Uma estrutura robusta inclui:</p> <div class="bg-white dark:bg-neutral-800 rounded-xl border border-neutral-200 dark:border-neutral-700 overflow-hidden"> <div class="code-block text-white"> <div class="mb-4"> <span class="keyword"># PAPEL</span><br> <span class="string">"Voce e um assistente de marketing especializado em midias sociais."</span> </div> <div class="mb-4"> <span class="keyword"># OBJETIVO</span><br> <span class="string">"Seu objetivo e criar tres opcoes de posts para o Instagram."</span> </div> <div class="mb-4"> <span class="keyword"># CONTEXTO</span><br> <span class="string">"O post e sobre o lancamento de um novo curso de IA.<br>O publico-alvo sao gestores de pequenas empresas."</span> </div> <div class="mb-4"> <span class="keyword"># RESTRICOES</span><br> <span class="string">"Nao use girias. Mantenha tom profissional, mas acessivel.<br>Cada post deve ter no maximo 280 caracteres."</span> </div> <div> <span class="keyword"># FORMATO</span><br> <span class="string">"Responda com uma lista numerada, onde cada item e uma opcao de post."</span> </div> </div> </div> <div class="grid sm:grid-cols-5 gap-3 mt-6"> <div class="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg text-center"> <div class="font-bold text-purple-700 dark:text-purple-400 text-sm">Papel</div> <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Quem e a IA</div> </div> <div class="bg-blue-100 dark:bg-blue-900/30 p-3 rounded-lg text-center"> <div class="font-bold text-blue-700 dark:text-blue-400 text-sm">Objetivo</div> <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">O que fazer</div> </div> <div class="bg-emerald-100 dark:bg-emerald-900/30 p-3 rounded-lg text-center"> <div class="font-bold text-emerald-700 dark:text-emerald-400 text-sm">Contexto</div> <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Info relevante</div> </div> <div class="bg-red-100 dark:bg-red-900/30 p-3 rounded-lg text-center"> <div class="font-bold text-red-700 dark:text-red-400 text-sm">Restricoes</div> <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">O que evitar</div> </div> <div class="bg-amber-100 dark:bg-amber-900/30 p-3 rounded-lg text-center"> <div class="font-bold text-amber-700 dark:text-amber-400 text-sm">Formato</div> <div class="text-xs text-neutral-600 dark:text-neutral-400 mt-1">Como entregar</div> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span> Tipos de Contexto </h2> <p class="text-neutral-600 dark:text-neutral-400 mb-4">Em sistemas mais avancados, o contexto vai muito alem do prompt:</p> <div class="space-y-4"> <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start"> <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-6 h-6 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path> </svg> </div> <div> <h4 class="font-bold text-neutral-900 dark:text-neutral-100">System Instructions</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Instrucoes de sistema que definem comportamento base. Persistem durante toda a conversa.</p> </div> </div> <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start"> <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path> </svg> </div> <div> <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Conversation History</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Historico da conversa e preferencias do usuario. Permite continuidade e personalizacao.</p> </div> </div> <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start"> <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-6 h-6 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path> </svg> </div> <div> <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Retrieved Information (RAG)</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Documentos e dados recuperados de bases de conhecimento. A "memoria externa" da IA.</p> </div> </div> <div class="bg-white dark:bg-neutral-800 p-5 rounded-xl border border-neutral-200 dark:border-neutral-700 flex items-start"> <div class="w-12 h-12 bg-amber-100 dark:bg-amber-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-6 h-6 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path> </svg> </div> <div> <h4 class="font-bold text-neutral-900 dark:text-neutral-100">Available Tools</h4> <p class="text-neutral-600 dark:text-neutral-400 m-0 text-sm">Ferramentas e definicoes disponiveis para a IA usar. Permitem acoes no mundo real.</p> </div> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span> Exercicio Pratico </h2> <div class="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 rounded-2xl text-white shadow-xl"> <h3 class="text-xl font-bold mb-4 text-white">Crie seu Prompt Mestre</h3> <div class="space-y-4"> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span> <p class="m-0">Pegue a tarefa que voce mapeou no Modulo 2 (Entrada-Processamento-Saida).</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span> <p class="m-0">Escreva um <strong>"Prompt Mestre"</strong> para a etapa de "Processamento" que voce identificou.</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span> <p class="m-0">Use a estrutura: <strong>Papel + Objetivo + Contexto + Restricoes + Formato</strong>.</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span> <p class="m-0">Teste o prompt e refine baseado nos resultados.</p> </div> </div> <div class="mt-6 p-4 bg-white/10 rounded-xl"> <p class="text-sm m-0"><strong>Objetivo:</strong> Criar um prompt reutilizavel que pode ser usado em automacoes futuras.</p> </div> </div> </section> <section class="mb-10"> <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl"> <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3> <ul class="space-y-2 m-0 p-0 list-none"> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Context Engineering vai alem do prompt - gerencia todo o ecossistema </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Estrutura: Papel + Objetivo + Contexto + Restricoes + Formato </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Existem multiplos tipos de contexto alem do prompt </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-emerald-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Prompts bem estruturados sao reutilizaveis em automacoes </li> </ul> </div> </section> </article> <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700"> <a href="modulo2-sistemas.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-emerald-500 transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Modulo Anterior </a> <a href="modulo4-memoria.html" class="flex items-center px-6 py-3 bg-emerald-500 text-white rounded-lg font-semibold hover:bg-emerald-600 transition-colors"> Proximo Modulo <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </main> <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 dark:text-neutral-400 text-sm"> FIA 2026 - Trilha 1: Introducao - Modulo 3: Context Engineering </p> <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">Arckhé</a></p> </div> </footer> <script> // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -406,7 +63,45 @@
         document.documentElement.classList.add('dark');
         localStorage.setItem('color-theme', 'dark');
       }
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

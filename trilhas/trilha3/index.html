@@ -1,595 +1,227 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trilha 3: Avancado - Sistemas de IA Autonomos | FIA 2026</title>
-  <meta name="description" content="Construa sistemas de IA autonomos e escalaveis - Arquitetura, Agentes, Orquestracao Multiagente e IA como Ativo de Negocio">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: '#8B5CF6',
-            accent: '#A78BFA'
+<!DOCTYPE html><html lang="pt-BR" class="dark"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
           }
         }
-      }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </script>
+  })(); </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Trilha 3: Avancado - Sistemas de IA Autonomos | FIA 2026</title><meta name="description" content="Construa sistemas de IA autonomos e escalaveis - Arquitetura, Agentes, Orquestracao Multiagente e IA como Ativo de Negocio"><!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+primary: '#8B5CF6',
+accent: '#A78BFA'
+}
+}
+}
+}
+</script><!-- Google Fonts --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+body { font-family: 'Inter', sans-serif; }
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+.module-card {
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-  <style>
-    body { font-family: 'Inter', sans-serif; }
+.module-card:hover {
+transform: translateY(-4px);
+}
 
-    .module-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
 
-    .module-card:hover {
-      transform: translateY(-4px);
-    }
+.animate-fade-in {
+animation: fadeIn 0.6s ease-out forwards;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-fade-in {
-      animation: fadeIn 0.6s ease-out forwards;
-    }
-  
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-<body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300">
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen transition-colors duration-300"><!-- Navegacao --><nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex items-center space-x-3"><a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+FIA 2026
+</a><span class="text-neutral-300 dark:text-neutral-600">|</span><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sm text-sky-500 hover:text-sky-400 transition-colors font-medium">Arckhé</a></div><!-- Desktop Menu --><div class="hidden md:flex items-center space-x-6"><a href="../../index.html#trilhas" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a><a href="../trilha1/index.html" class="text-neutral-600 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Trilha 1</a><a href="../trilha2/index.html" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Trilha 2</a><a href="../trilha3/index.html" class="text-purple-600 dark:text-purple-400 font-semibold border-b-2 border-purple-500">Trilha 3</a><button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div><!-- Mobile Menu Button --><div class="md:hidden flex items-center space-x-2"><button id="theme-toggle-mobile" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"><svg class="w-5 h-5 text-neutral-700 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></button><button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg></button></div></div><!-- Mobile Menu --><div id="mobile-menu" class="hidden md:hidden pb-4"><div class="flex flex-col space-y-2"><a href="../../index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Inicio</a><a href="../trilha1/index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 1 - Introducao</a><a href="../trilha2/index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 2 - Fundamentos</a><a href="../trilha3/index.html" class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg font-semibold">Trilha 3 - Avancado</a></div></div></div></nav><!-- Main Content --><main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"><!-- Header --><div class="text-center mb-12 animate-fade-in"><span class="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full text-sm font-semibold mb-4">
+TRILHA 3 - AVANCADO
+</span><h1 class="text-4xl sm:text-5xl font-bold mb-4">Sistemas de IA Autonomos e Escalaveis</h1><p class="text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+O territorio que definira os negocios em 2026 e alem: orquestracao de agentes inteligentes
+</p></div><!-- Mentalidade Avancada --><div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 mb-12 text-white"><h3 class="font-bold text-lg mb-2">Mentalidade Avancada</h3><p>
+Voce nao constroi mais automacoes. Voce constroi <strong>sistemas que tomam decisoes com contexto</strong>, compostos por trabalhadores digitais (agentes) que colaboram para atingir um objetivo.
+</p></div><!-- Stats Banner --><div class="grid grid-cols-3 gap-4 mb-12"><div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm"><div class="text-2xl font-bold text-purple-500">30-45</div><div class="text-xs text-neutral-600 dark:text-neutral-400">Dias</div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm"><div class="text-2xl font-bold text-purple-500">4</div><div class="text-xs text-neutral-600 dark:text-neutral-400">Modulos</div></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm"><div class="text-2xl font-bold text-purple-500">4</div><div class="text-xs text-neutral-600 dark:text-neutral-400">Entregaveis</div></div></div><!-- Modulo 1: Arquitetura de Sistemas de IA --><section class="mb-12"><div class="module-card bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-neutral-800 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 shadow-lg"><div class="flex items-center mb-6"><div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
+1
+</div><div><h2 class="text-2xl font-bold text-purple-600 dark:text-purple-400">Arquitetura de Sistemas de IA</h2><p class="text-neutral-600 dark:text-neutral-400">As 4 Camadas</p></div></div><div class="space-y-6"><p class="text-neutral-700 dark:text-neutral-300 text-lg">
+Um sistema de IA robusto nao e um bloco monolitico. Ele e <strong>desacoplado</strong>, permitindo que voce troque um componente sem quebrar todo o sistema.
+</p><!-- 4 Camadas --><div class="grid md:grid-cols-2 gap-4"><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-purple-500"><h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">1. Orquestracao (Fluxo)</h4><p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">O cerebro do sistema que define o fluxo de trabalho</p><p class="text-xs text-neutral-500 dark:text-neutral-500">Ferramentas: n8n, LangGraph</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-blue-500"><h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">2. Inteligencia (Modelo)</h4><p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Onde as "decisoes" sao tomadas</p><p class="text-xs text-neutral-500 dark:text-neutral-500">GPT-4, Claude 3, modelos open-source</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-emerald-500"><h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">3. Memoria (Dados)</h4><p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Base de conhecimento, historico de interacoes</p><p class="text-xs text-neutral-500 dark:text-neutral-500">Vector DBs: Pinecone, Chroma</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-orange-500"><h4 class="font-bold text-orange-600 dark:text-orange-400 mb-2">4. Interface (UI)</h4><p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Como humanos interagem com o sistema</p><p class="text-xs text-neutral-500 dark:text-neutral-500">Lovable, React, dashboards</p></div></div><!-- Exercicio --><div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700"><h3 class="font-bold text-purple-700 dark:text-purple-400 mb-3">Exercicio Pratico (Desenho)</h3><p class="text-neutral-700 dark:text-neutral-300">
+Pegue a automacao da Trilha 2 e desenhe como voce a separaria nessas 4 camadas. Quem seria o orquestrador? Qual a fonte de memoria? Como um humano poderia supervisionar?
+</p></div></div></div></section><!-- Modulo 2: Agentes Autonomos --><section class="mb-12"><div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-lg"><div class="flex items-center mb-6"><div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
+2
+</div><div><h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Agentes Autonomos</h2><p class="text-neutral-600 dark:text-neutral-400">Seus Primeiros Trabalhadores Digitais</p></div></div><div class="space-y-6"><p class="text-neutral-700 dark:text-neutral-300 text-lg">
+Um agente de IA nao e apenas um chatbot. E um sistema que possui <strong>objetivo, memoria, planejamento, acao e capacidade de pedir ajuda</strong>.
+</p><!-- Caracteristicas do Agente --><div class="bg-neutral-100 dark:bg-neutral-700/50 rounded-xl p-6"><h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Caracteristicas de um Agente:</h3><div class="space-y-4"><div class="flex items-start"><span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">O</span><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Objetivo Claro</h4><p class="text-neutral-600 dark:text-neutral-400 text-sm">Missao especifica: "Qualificar todos os novos leads"</p></div></div><div class="flex items-start"><span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">M</span><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Memoria Propria</h4><p class="text-neutral-600 dark:text-neutral-400 text-sm">Acesso a historico de suas acoes e resultados</p></div></div><div class="flex items-start"><span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">P</span><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Planejar</h4><p class="text-neutral-600 dark:text-neutral-400 text-sm">Habilidade de quebrar objetivo complexo em passos menores</p></div></div><div class="flex items-start"><span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">A</span><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Agir</h4><p class="text-neutral-600 dark:text-neutral-400 text-sm">Permissao para usar ferramentas (email, CRM, API)</p></div></div><div class="flex items-start"><span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">E</span><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Pedir Ajuda</h4><p class="text-neutral-600 dark:text-neutral-400 text-sm">Mecanismo para escalar para humano quando necessario</p></div></div></div></div><!-- Template de Agente --><div class="bg-white dark:bg-neutral-800/50 rounded-xl p-6 border border-neutral-200 dark:border-neutral-700"><h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Template: Defina seu Agente</h3><div class="space-y-3 font-mono text-sm"><div class="flex"><span class="w-40 text-purple-500 font-bold">Nome:</span><span class="text-neutral-600 dark:text-neutral-400">Agente de Triagem de Leads</span></div><div class="flex"><span class="w-40 text-purple-500 font-bold">Missao:</span><span class="text-neutral-600 dark:text-neutral-400">Analisar, enriquecer, classificar e notificar</span></div><div class="flex"><span class="w-40 text-purple-500 font-bold">Ferramentas:</span><span class="text-neutral-600 dark:text-neutral-400">[API CRM, API Enriquecimento, Email]</span></div><div class="flex"><span class="w-40 text-purple-500 font-bold">Limites:</span><span class="text-neutral-600 dark:text-neutral-400">Emails internos sim, externos nao</span></div><div class="flex"><span class="w-40 text-purple-500 font-bold">Sucesso:</span><span class="text-neutral-600 dark:text-neutral-400">95% leads classificados em <5 min</span></div></div></div></div></div></section><!-- Modulo 3: Orquestracao Multiagente --><section class="mb-12"><div class="module-card bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-neutral-800 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 shadow-lg"><div class="flex items-center mb-6"><div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
+3
+</div><div><h2 class="text-2xl font-bold text-purple-600 dark:text-purple-400">Orquestracao Multiagente</h2><p class="text-neutral-600 dark:text-neutral-400">Equipes de agentes especializados</p></div></div><div class="space-y-6"><p class="text-neutral-700 dark:text-neutral-300 text-lg">
+Processos complexos raramente sao resolvidos por um unico agente. A verdadeira escalabilidade vem da <strong>orquestracao de multiplos agentes especializados</strong>.
+</p><!-- Padroes de Orquestracao --><div class="space-y-4"><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-purple-200 dark:border-purple-700"><h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">Manager - Workers</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Um agente "Gerente" recebe a tarefa, quebra em sub-tarefas e distribui para agentes "Trabalhadores" especializados (pesquisa, escrita, formatacao)
+</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-emerald-200 dark:border-emerald-700"><h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Agente Verificador (QA)</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Funcao unica: revisar o trabalho dos outros agentes contra um checklist de qualidade antes da saida final
+</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-orange-200 dark:border-orange-700"><h4 class="font-bold text-orange-600 dark:text-orange-400 mb-2">Agente Roteador</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">
+Atua como porteiro, decidindo para qual equipe uma nova solicitacao deve ser enviada
+</p></div></div><!-- Exemplo Multiagente --><div class="bg-neutral-100 dark:bg-neutral-700/50 rounded-xl p-6"><h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Exemplo: Criacao de Proposta de Venda</h3><div class="space-y-4"><div class="flex items-center"><div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de Pesquisa</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Pesquisa empresa do lead, desafios, executivos</p></div></div><div class="flex items-center justify-center"><svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div><div class="flex items-center"><div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de Conteudo</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Escreve rascunho personalizado usando RAG</p></div></div><div class="flex items-center justify-center"><svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div><div class="flex items-center"><div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de QA</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Revisa erros, verifica preco, confirma nomes</p></div></div><div class="flex items-center justify-center"><svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg></div><div class="flex items-center"><div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4">4</div><div><h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Escalacao</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Proposta para aprovacao do vendedor ou notifica erros</p></div></div></div></div></div></div></section><!-- Modulo 4: IA como Ativo de Negocio --><section class="mb-12"><div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-lg"><div class="flex items-center mb-6"><div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
+4
+</div><div><h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">IA como Ativo de Negocio</h2><p class="text-neutral-600 dark:text-neutral-400">Vantagem competitiva dificil de copiar</p></div></div><div class="space-y-6"><p class="text-neutral-700 dark:text-neutral-300 text-lg">
+Sistemas de IA deixam de ser ferramentas de produtividade e se tornam <strong>ativos estrategicos</strong>. Eles sao construidos em cima do SEU contexto (seus dados, processos, expertise).
+</p><!-- Beneficios --><div class="grid md:grid-cols-3 gap-4"><div class="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-5 text-center border border-emerald-200 dark:border-emerald-700"><div class="text-3xl mb-2">$</div><h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Reducao de Custo</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Automatizar processos inteiros, liberando equipes</p></div><div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-5 text-center border border-blue-200 dark:border-blue-700"><div class="text-3xl mb-2">S</div><h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">Velocidade + Qualidade</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Responder 24/7, propostas em minutos</p></div><div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-5 text-center border border-purple-200 dark:border-purple-700"><div class="text-3xl mb-2">+</div><h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">Novos Produtos</h4><p class="text-sm text-neutral-600 dark:text-neutral-400">Concierges de IA, sistemas de analise</p></div></div><!-- Exercicio Final --><div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700"><h3 class="font-bold text-purple-700 dark:text-purple-400 mb-3">Exercicio Final (Estrategico)</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Olhe para o sistema multiagente que voce desenhou e responda:</p><ol class="space-y-2 text-neutral-700 dark:text-neutral-300"><li><span class="font-bold text-purple-500">1.</span> Isso <strong>reduz custo, aumenta velocidade ou aumenta qualidade</strong>? (Quantifique)</li><li><span class="font-bold text-purple-500">2.</span> Isso poderia se tornar um <strong>novo servico</strong> que voce poderia vender?</li><li><span class="font-bold text-purple-500">3.</span> Qual e o <strong>"fosso" (moat) competitivo</strong> deste sistema?</li></ol></div></div></div></section><!-- Entregaveis --><section class="mb-12"><div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-8 text-white shadow-lg"><h2 class="text-2xl font-bold mb-6 text-center">Entregaveis da Trilha 3</h2><div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"><div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center"><div class="text-3xl mb-2">1</div><h4 class="font-bold mb-1 text-sm">Diagrama de Arquitetura</h4></div><div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center"><div class="text-3xl mb-2">2</div><h4 class="font-bold mb-1 text-sm">Agente Autonomo Documentado</h4></div><div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center"><div class="text-3xl mb-2">3</div><h4 class="font-bold mb-1 text-sm">Sistema Multiagente Desenhado</h4></div><div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center"><div class="text-3xl mb-2">4</div><h4 class="font-bold mb-1 text-sm">Proposta de Valor IA</h4></div></div></div></section><!-- Conclusao --><section class="mb-12"><div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-8 text-white text-center shadow-lg"><h2 class="text-3xl font-bold mb-4">Parabens!</h2><p class="text-lg mb-6 max-w-2xl mx-auto">
+Voce viajou do entendimento basico da IA para a construcao de automacoes funcionais e, finalmente, para a arquitetura de sistemas de agentes autonomos.
+</p><p class="text-white/80 mb-6"><strong>O futuro nao pertence a quem usa as ferramentas mais novas, mas a quem constroi os sistemas mais inteligentes.</strong></p><p class="text-sm text-white/70">
+Continue iterando, continue aprendendo e, acima de tudo, continue resolvendo problemas reais.
+</p></div></section><!-- CTA Final --><section class="mb-12"><div class="bg-purple-50 dark:bg-purple-900/20 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 text-center"><h2 class="text-2xl font-bold text-purple-700 dark:text-purple-400 mb-4">Curso Completo!</h2><p class="text-neutral-700 dark:text-neutral-300 mb-6">
+Voce agora possui o framework mental e as habilidades praticas para nao apenas usar a IA, mas para liderar com ela.
+</p><div class="flex flex-col sm:flex-row gap-4 justify-center"><a href="../trilha2/index.html" class="inline-flex items-center justify-center px-6 py-3 bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+Trilha 2
+</a><a href="modulos.html" class="inline-flex items-center justify-center px-6 py-3 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition-colors"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+Ver Modulos Detalhados
+</a><a href="../../index.html" class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-600 transition-colors">
+Voltar ao Inicio
+<svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg></a></div></div></section></main><!-- Footer --><footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8"><div class="max-w-4xl mx-auto px-4 text-center"><p class="text-neutral-500 dark:text-neutral-400 text-sm">
+FIA 2026 - Trilha 3: Avancado - Sistemas de IA Autonomos e Escalaveis
+</p><p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">Arckhé</a></p></div></footer><!-- JavaScript --><script>
+const themeToggleBtn = document.getElementById('theme-toggle');
+const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-  <!-- Navegacao -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center space-x-3">
-          <a href="../../index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            FIA 2026
-          </a>
-          <span class="text-neutral-300 dark:text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sm text-sky-500 hover:text-sky-400 transition-colors font-medium">ARCKHÉ AI</a>
-        </div>
+if (localStorage.getItem('color-theme') === 'light' ||
+(!('color-theme' in localStorage) && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+document.documentElement.classList.remove('dark');
+themeToggleDarkIcon.classList.remove('hidden');
+} else {
+document.documentElement.classList.add('dark');
+themeToggleLightIcon.classList.remove('hidden');
+}
 
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-6">
-          <a href="../../index.html#trilhas" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Inicio</a>
-          <a href="../trilha1/index.html" class="text-neutral-600 dark:text-neutral-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Trilha 1</a>
-          <a href="../trilha2/index.html" class="text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Trilha 2</a>
-          <a href="../trilha3/index.html" class="text-purple-600 dark:text-purple-400 font-semibold border-b-2 border-purple-500">Trilha 3</a>
+themeToggleBtn.addEventListener('click', function() {
+themeToggleDarkIcon.classList.toggle('hidden');
+themeToggleLightIcon.classList.toggle('hidden');
 
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
+if (document.documentElement.classList.contains('dark')) {
+document.documentElement.classList.remove('dark');
+localStorage.setItem('color-theme', 'light');
+} else {
+document.documentElement.classList.add('dark');
+localStorage.setItem('color-theme', 'dark');
+}
+});
 
-        <!-- Mobile Menu Button -->
-        <div class="md:hidden flex items-center space-x-2">
-          <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg class="w-5 h-5 text-neutral-700 dark:text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0z"></path>
-            </svg>
-          </button>
-          <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
+// Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const themeToggleMobile = document.getElementById('theme-toggle-mobile');
 
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4">
-        <div class="flex flex-col space-y-2">
-          <a href="../../index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Inicio</a>
-          <a href="../trilha1/index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 1 - Introducao</a>
-          <a href="../trilha2/index.html" class="px-4 py-2 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-700 rounded-lg">Trilha 2 - Fundamentos</a>
-          <a href="../trilha3/index.html" class="px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg font-semibold">Trilha 3 - Avancado</a>
-        </div>
-      </div>
-    </div>
-  </nav>
+if (mobileMenuBtn && mobileMenu) {
+mobileMenuBtn.addEventListener('click', function() {
+mobileMenu.classList.toggle('hidden');
+});
+}
 
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="text-center mb-12 animate-fade-in">
-      <span class="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full text-sm font-semibold mb-4">
-        TRILHA 3 - AVANCADO
-      </span>
-      <h1 class="text-4xl sm:text-5xl font-bold mb-4">Sistemas de IA Autonomos e Escalaveis</h1>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-        O territorio que definira os negocios em 2026 e alem: orquestracao de agentes inteligentes
-      </p>
-    </div>
-
-    <!-- Mentalidade Avancada -->
-    <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 mb-12 text-white">
-      <h3 class="font-bold text-lg mb-2">Mentalidade Avancada</h3>
-      <p>
-        Voce nao constroi mais automacoes. Voce constroi <strong>sistemas que tomam decisoes com contexto</strong>, compostos por trabalhadores digitais (agentes) que colaboram para atingir um objetivo.
-      </p>
-    </div>
-
-    <!-- Stats Banner -->
-    <div class="grid grid-cols-3 gap-4 mb-12">
-      <div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm">
-        <div class="text-2xl font-bold text-purple-500">30-45</div>
-        <div class="text-xs text-neutral-600 dark:text-neutral-400">Dias</div>
-      </div>
-      <div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm">
-        <div class="text-2xl font-bold text-purple-500">4</div>
-        <div class="text-xs text-neutral-600 dark:text-neutral-400">Modulos</div>
-      </div>
-      <div class="bg-white dark:bg-neutral-800 rounded-xl p-4 text-center border border-neutral-200 dark:border-neutral-700 shadow-sm">
-        <div class="text-2xl font-bold text-purple-500">4</div>
-        <div class="text-xs text-neutral-600 dark:text-neutral-400">Entregaveis</div>
-      </div>
-    </div>
-
-    <!-- Modulo 1: Arquitetura de Sistemas de IA -->
-    <section class="mb-12">
-      <div class="module-card bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-neutral-800 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 shadow-lg">
-        <div class="flex items-center mb-6">
-          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
-            1
-          </div>
-          <div>
-            <h2 class="text-2xl font-bold text-purple-600 dark:text-purple-400">Arquitetura de Sistemas de IA</h2>
-            <p class="text-neutral-600 dark:text-neutral-400">As 4 Camadas</p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <p class="text-neutral-700 dark:text-neutral-300 text-lg">
-            Um sistema de IA robusto nao e um bloco monolitico. Ele e <strong>desacoplado</strong>, permitindo que voce troque um componente sem quebrar todo o sistema.
-          </p>
-
-          <!-- 4 Camadas -->
-          <div class="grid md:grid-cols-2 gap-4">
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-purple-500">
-              <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">1. Orquestracao (Fluxo)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">O cerebro do sistema que define o fluxo de trabalho</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500">Ferramentas: n8n, LangGraph</p>
-            </div>
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-blue-500">
-              <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">2. Inteligencia (Modelo)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Onde as "decisoes" sao tomadas</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500">GPT-4, Claude 3, modelos open-source</p>
-            </div>
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-emerald-500">
-              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">3. Memoria (Dados)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Base de conhecimento, historico de interacoes</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500">Vector DBs: Pinecone, Chroma</p>
-            </div>
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border-l-4 border-orange-500">
-              <h4 class="font-bold text-orange-600 dark:text-orange-400 mb-2">4. Interface (UI)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Como humanos interagem com o sistema</p>
-              <p class="text-xs text-neutral-500 dark:text-neutral-500">Lovable, React, dashboards</p>
-            </div>
-          </div>
-
-          <!-- Exercicio -->
-          <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700">
-            <h3 class="font-bold text-purple-700 dark:text-purple-400 mb-3">Exercicio Pratico (Desenho)</h3>
-            <p class="text-neutral-700 dark:text-neutral-300">
-              Pegue a automacao da Trilha 2 e desenhe como voce a separaria nessas 4 camadas. Quem seria o orquestrador? Qual a fonte de memoria? Como um humano poderia supervisionar?
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Modulo 2: Agentes Autonomos -->
-    <section class="mb-12">
-      <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-        <div class="flex items-center mb-6">
-          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
-            2
-          </div>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">Agentes Autonomos</h2>
-            <p class="text-neutral-600 dark:text-neutral-400">Seus Primeiros Trabalhadores Digitais</p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <p class="text-neutral-700 dark:text-neutral-300 text-lg">
-            Um agente de IA nao e apenas um chatbot. E um sistema que possui <strong>objetivo, memoria, planejamento, acao e capacidade de pedir ajuda</strong>.
-          </p>
-
-          <!-- Caracteristicas do Agente -->
-          <div class="bg-neutral-100 dark:bg-neutral-700/50 rounded-xl p-6">
-            <h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Caracteristicas de um Agente:</h3>
-            <div class="space-y-4">
-              <div class="flex items-start">
-                <span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">O</span>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Objetivo Claro</h4>
-                  <p class="text-neutral-600 dark:text-neutral-400 text-sm">Missao especifica: "Qualificar todos os novos leads"</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">M</span>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Memoria Propria</h4>
-                  <p class="text-neutral-600 dark:text-neutral-400 text-sm">Acesso a historico de suas acoes e resultados</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">P</span>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Planejar</h4>
-                  <p class="text-neutral-600 dark:text-neutral-400 text-sm">Habilidade de quebrar objetivo complexo em passos menores</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">A</span>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Agir</h4>
-                  <p class="text-neutral-600 dark:text-neutral-400 text-sm">Permissao para usar ferramentas (email, CRM, API)</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <span class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white text-sm mr-3 flex-shrink-0">E</span>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Capacidade de Pedir Ajuda</h4>
-                  <p class="text-neutral-600 dark:text-neutral-400 text-sm">Mecanismo para escalar para humano quando necessario</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Template de Agente -->
-          <div class="bg-white dark:bg-neutral-800/50 rounded-xl p-6 border border-neutral-200 dark:border-neutral-700">
-            <h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Template: Defina seu Agente</h3>
-            <div class="space-y-3 font-mono text-sm">
-              <div class="flex">
-                <span class="w-40 text-purple-500 font-bold">Nome:</span>
-                <span class="text-neutral-600 dark:text-neutral-400">Agente de Triagem de Leads</span>
-              </div>
-              <div class="flex">
-                <span class="w-40 text-purple-500 font-bold">Missao:</span>
-                <span class="text-neutral-600 dark:text-neutral-400">Analisar, enriquecer, classificar e notificar</span>
-              </div>
-              <div class="flex">
-                <span class="w-40 text-purple-500 font-bold">Ferramentas:</span>
-                <span class="text-neutral-600 dark:text-neutral-400">[API CRM, API Enriquecimento, Email]</span>
-              </div>
-              <div class="flex">
-                <span class="w-40 text-purple-500 font-bold">Limites:</span>
-                <span class="text-neutral-600 dark:text-neutral-400">Emails internos sim, externos nao</span>
-              </div>
-              <div class="flex">
-                <span class="w-40 text-purple-500 font-bold">Sucesso:</span>
-                <span class="text-neutral-600 dark:text-neutral-400">95% leads classificados em <5 min</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Modulo 3: Orquestracao Multiagente -->
-    <section class="mb-12">
-      <div class="module-card bg-gradient-to-br from-purple-50 to-white dark:from-purple-900/20 dark:to-neutral-800 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 shadow-lg">
-        <div class="flex items-center mb-6">
-          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
-            3
-          </div>
-          <div>
-            <h2 class="text-2xl font-bold text-purple-600 dark:text-purple-400">Orquestracao Multiagente</h2>
-            <p class="text-neutral-600 dark:text-neutral-400">Equipes de agentes especializados</p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <p class="text-neutral-700 dark:text-neutral-300 text-lg">
-            Processos complexos raramente sao resolvidos por um unico agente. A verdadeira escalabilidade vem da <strong>orquestracao de multiplos agentes especializados</strong>.
-          </p>
-
-          <!-- Padroes de Orquestracao -->
-          <div class="space-y-4">
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-purple-200 dark:border-purple-700">
-              <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">Manager - Workers</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                Um agente "Gerente" recebe a tarefa, quebra em sub-tarefas e distribui para agentes "Trabalhadores" especializados (pesquisa, escrita, formatacao)
-              </p>
-            </div>
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-emerald-200 dark:border-emerald-700">
-              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Agente Verificador (QA)</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                Funcao unica: revisar o trabalho dos outros agentes contra um checklist de qualidade antes da saida final
-              </p>
-            </div>
-            <div class="bg-white dark:bg-neutral-800 rounded-xl p-5 border border-orange-200 dark:border-orange-700">
-              <h4 class="font-bold text-orange-600 dark:text-orange-400 mb-2">Agente Roteador</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">
-                Atua como porteiro, decidindo para qual equipe uma nova solicitacao deve ser enviada
-              </p>
-            </div>
-          </div>
-
-          <!-- Exemplo Multiagente -->
-          <div class="bg-neutral-100 dark:bg-neutral-700/50 rounded-xl p-6">
-            <h3 class="font-bold text-neutral-900 dark:text-neutral-100 mb-4">Exemplo: Criacao de Proposta de Venda</h3>
-            <div class="space-y-4">
-              <div class="flex items-center">
-                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">1</div>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de Pesquisa</h4>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400">Pesquisa empresa do lead, desafios, executivos</p>
-                </div>
-              </div>
-              <div class="flex items-center justify-center">
-                <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-              </div>
-              <div class="flex items-center">
-                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold mr-4">2</div>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de Conteudo</h4>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400">Escreve rascunho personalizado usando RAG</p>
-                </div>
-              </div>
-              <div class="flex items-center justify-center">
-                <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-              </div>
-              <div class="flex items-center">
-                <div class="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold mr-4">3</div>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Agente de QA</h4>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400">Revisa erros, verifica preco, confirma nomes</p>
-                </div>
-              </div>
-              <div class="flex items-center justify-center">
-                <svg class="w-6 h-6 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                </svg>
-              </div>
-              <div class="flex items-center">
-                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold mr-4">4</div>
-                <div>
-                  <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Escalacao</h4>
-                  <p class="text-sm text-neutral-600 dark:text-neutral-400">Proposta para aprovacao do vendedor ou notifica erros</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Modulo 4: IA como Ativo de Negocio -->
-    <section class="mb-12">
-      <div class="module-card bg-white dark:bg-neutral-800 rounded-2xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-lg">
-        <div class="flex items-center mb-6">
-          <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-2xl mr-4">
-            4
-          </div>
-          <div>
-            <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100">IA como Ativo de Negocio</h2>
-            <p class="text-neutral-600 dark:text-neutral-400">Vantagem competitiva dificil de copiar</p>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <p class="text-neutral-700 dark:text-neutral-300 text-lg">
-            Sistemas de IA deixam de ser ferramentas de produtividade e se tornam <strong>ativos estrategicos</strong>. Eles sao construidos em cima do SEU contexto (seus dados, processos, expertise).
-          </p>
-
-          <!-- Beneficios -->
-          <div class="grid md:grid-cols-3 gap-4">
-            <div class="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-5 text-center border border-emerald-200 dark:border-emerald-700">
-              <div class="text-3xl mb-2">$</div>
-              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Reducao de Custo</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Automatizar processos inteiros, liberando equipes</p>
-            </div>
-            <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-5 text-center border border-blue-200 dark:border-blue-700">
-              <div class="text-3xl mb-2">S</div>
-              <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2">Velocidade + Qualidade</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Responder 24/7, propostas em minutos</p>
-            </div>
-            <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-5 text-center border border-purple-200 dark:border-purple-700">
-              <div class="text-3xl mb-2">+</div>
-              <h4 class="font-bold text-purple-600 dark:text-purple-400 mb-2">Novos Produtos</h4>
-              <p class="text-sm text-neutral-600 dark:text-neutral-400">Concierges de IA, sistemas de analise</p>
-            </div>
-          </div>
-
-          <!-- Exercicio Final -->
-          <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-6 border border-purple-200 dark:border-purple-700">
-            <h3 class="font-bold text-purple-700 dark:text-purple-400 mb-3">Exercicio Final (Estrategico)</h3>
-            <p class="text-neutral-700 dark:text-neutral-300 mb-4">Olhe para o sistema multiagente que voce desenhou e responda:</p>
-            <ol class="space-y-2 text-neutral-700 dark:text-neutral-300">
-              <li><span class="font-bold text-purple-500">1.</span> Isso <strong>reduz custo, aumenta velocidade ou aumenta qualidade</strong>? (Quantifique)</li>
-              <li><span class="font-bold text-purple-500">2.</span> Isso poderia se tornar um <strong>novo servico</strong> que voce poderia vender?</li>
-              <li><span class="font-bold text-purple-500">3.</span> Qual e o <strong>"fosso" (moat) competitivo</strong> deste sistema?</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Entregaveis -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl p-8 text-white shadow-lg">
-        <h2 class="text-2xl font-bold mb-6 text-center">Entregaveis da Trilha 3</h2>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
-            <div class="text-3xl mb-2">1</div>
-            <h4 class="font-bold mb-1 text-sm">Diagrama de Arquitetura</h4>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
-            <div class="text-3xl mb-2">2</div>
-            <h4 class="font-bold mb-1 text-sm">Agente Autonomo Documentado</h4>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
-            <div class="text-3xl mb-2">3</div>
-            <h4 class="font-bold mb-1 text-sm">Sistema Multiagente Desenhado</h4>
-          </div>
-          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-5 text-center">
-            <div class="text-3xl mb-2">4</div>
-            <h4 class="font-bold mb-1 text-sm">Proposta de Valor IA</h4>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Conclusao -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-8 text-white text-center shadow-lg">
-        <h2 class="text-3xl font-bold mb-4">Parabens!</h2>
-        <p class="text-lg mb-6 max-w-2xl mx-auto">
-          Voce viajou do entendimento basico da IA para a construcao de automacoes funcionais e, finalmente, para a arquitetura de sistemas de agentes autonomos.
-        </p>
-        <p class="text-white/80 mb-6">
-          <strong>O futuro nao pertence a quem usa as ferramentas mais novas, mas a quem constroi os sistemas mais inteligentes.</strong>
-        </p>
-        <p class="text-sm text-white/70">
-          Continue iterando, continue aprendendo e, acima de tudo, continue resolvendo problemas reais.
-        </p>
-      </div>
-    </section>
-
-    <!-- CTA Final -->
-    <section class="mb-12">
-      <div class="bg-purple-50 dark:bg-purple-900/20 rounded-2xl p-8 border border-purple-200 dark:border-purple-700 text-center">
-        <h2 class="text-2xl font-bold text-purple-700 dark:text-purple-400 mb-4">Curso Completo!</h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-6">
-          Voce agora possui o framework mental e as habilidades praticas para nao apenas usar a IA, mas para liderar com ela.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="../trilha2/index.html" class="inline-flex items-center justify-center px-6 py-3 bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 rounded-lg font-semibold hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-colors">
-            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-            Trilha 2
-          </a>
-          <a href="modulos.html" class="inline-flex items-center justify-center px-6 py-3 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition-colors">
-            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-            </svg>
-            Ver Modulos Detalhados
-          </a>
-          <a href="../../index.html" class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-600 transition-colors">
-            Voltar ao Inicio
-            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
-            </svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 dark:text-neutral-400 text-sm">
-        FIA 2026 - Trilha 3: Avancado - Sistemas de IA Autonomos e Escalaveis
-      </p>
-      <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-
-    if (localStorage.getItem('color-theme') === 'light' ||
-        (!('color-theme' in localStorage) && !window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-      document.documentElement.classList.remove('dark');
-      themeToggleDarkIcon.classList.remove('hidden');
-    } else {
-      document.documentElement.classList.add('dark');
-      themeToggleLightIcon.classList.remove('hidden');
+if (themeToggleMobile) {
+themeToggleMobile.addEventListener('click', function() {
+if (document.documentElement.classList.contains('dark')) {
+document.documentElement.classList.remove('dark');
+localStorage.setItem('color-theme', 'light');
+} else {
+document.documentElement.classList.add('dark');
+localStorage.setItem('color-theme', 'dark');
+}
+});
+}
+</script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-
-    themeToggleBtn.addEventListener('click', function() {
-      themeToggleDarkIcon.classList.toggle('hidden');
-      themeToggleLightIcon.classList.toggle('hidden');
-
-      if (document.documentElement.classList.contains('dark')) {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('color-theme', 'light');
-      } else {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('color-theme', 'dark');
-      }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
-
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', function() {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
-
-    if (themeToggleMobile) {
-      themeToggleMobile.addEventListener('click', function() {
-        if (document.documentElement.classList.contains('dark')) {
-          document.documentElement.classList.remove('dark');
-          localStorage.setItem('color-theme', 'light');
-        } else {
-          document.documentElement.classList.add('dark');
-          localStorage.setItem('color-theme', 'dark');
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

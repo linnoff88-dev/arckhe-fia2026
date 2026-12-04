@@ -1,14 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modulo 2: RAG Pratico - Memoria que Funciona | FIA 2026</title>
-  <meta name="description" content="RAG Pratico - Aprenda chunking, metadados, busca hibrida e regras de fallback.">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Modulo 2: RAG Pratico - Memoria que Funciona | FIA 2026</title> <meta name="description" content="RAG Pratico - Aprenda chunking, metadados, busca hibrida e regras de fallback."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -18,398 +39,7 @@
           }
         }
       }
-    }
-  </script>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .prose h2 { margin-top: 2rem; margin-bottom: 1rem; }
-    .prose h3 { margin-top: 1.5rem; margin-bottom: 0.75rem; }
-    .prose p { margin-bottom: 1rem; }
-    .prose ul { margin-bottom: 1rem; padding-left: 1.5rem; }
-    .prose li { margin-bottom: 0.5rem; }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen">
-
-  <!-- Navegacao -->
-  <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-          <span>Voltar para Modulos</span>
-        </a>
-        <div class="flex items-center space-x-4">
-          <span class="text-blue-500 font-semibold hidden sm:block">Modulo 02</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">ARCKHÉ AI</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Header -->
-    <div class="mb-12">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">02</div>
-        <div>
-          <span class="text-blue-500 font-semibold text-sm">TRILHA 2 - IMPLEMENTACAO</span>
-          <h1 class="text-3xl sm:text-4xl font-bold">RAG Pratico: Memoria que Funciona</h1>
-        </div>
-      </div>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400">Chunking inteligente, metadados, busca hibrida e regras de fallback para respostas precisas.</p>
-    </div>
-
-    <!-- Content -->
-    <article class="prose prose-lg dark:prose-invert max-w-none">
-
-      <!-- Intro Box -->
-      <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl border border-blue-200 dark:border-blue-800 mb-8">
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0">
-          RAG (Retrieval-Augmented Generation) e como dar memoria externa a IA. Em vez de confiar apenas no conhecimento do modelo, buscamos informacoes relevantes em sua base de dados e injetamos no contexto. A implementacao pratica tem 4 pilares: <strong>Chunking, Metadados, Busca Hibrida e Fallback</strong>.
-        </p>
-      </div>
-
-      <!-- Chunking Inteligente -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span>
-          Chunking Inteligente: Quebrar Documentos em Pedacos Logicos
-        </h2>
-
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <div class="bg-blue-100 dark:bg-blue-900/30 p-4 rounded-lg mb-4">
-            <p class="font-semibold text-blue-700 dark:text-blue-400 m-0">Conceito-chave:</p>
-            <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-2">Chunking e o processo de dividir documentos grandes em pedacos menores e semanticamente coerentes. Um chunk bom contem uma unidade completa de significado.</p>
-          </div>
-
-          <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-            <strong>Estrategias de Chunking:</strong>
-          </p>
-
-          <div class="grid gap-4">
-            <div class="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border-l-4 border-green-500">
-              <h4 class="font-bold text-green-700 dark:text-green-400 mb-2">Por Secao/Topico</h4>
-              <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Ideal para documentacao tecnica. Quebra por headers (H1, H2, H3) ou mudanca de assunto. Cada chunk = 1 topico completo.</p>
-              <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> Manual de produto com secoes "Instalacao", "Configuracao", "Troubleshooting".</p>
-            </div>
-
-            <div class="bg-purple-50 dark:bg-purple-900/20 p-5 rounded-xl border-l-4 border-purple-500">
-              <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Por Tamanho Fixo com Overlap</h4>
-              <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">500-1000 tokens por chunk, com overlap de 10-20%. Evita cortar informacao no meio.</p>
-              <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> Base de conhecimento de FAQs onde cada pergunta+resposta e um chunk.</p>
-            </div>
-
-            <div class="bg-amber-50 dark:bg-amber-900/20 p-5 rounded-xl border-l-4 border-amber-500">
-              <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2">Por Unidade de Negocio</h4>
-              <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Cada chunk = 1 produto, 1 cliente, 1 transacao. Alinha com a logica do seu dominio.</p>
-              <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> CRM onde cada chunk e o perfil completo de um cliente.</p>
-            </div>
-          </div>
-
-          <div class="mt-4 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Erro Comum:</strong> Chunks muito pequenos perdem contexto. Chunks muito grandes excedem a janela de atencao. O sweet spot e 400-800 tokens.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Metadados -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span>
-          Metadados: Etiquetas para Filtrar
-        </h2>
-
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-            Metadados sao informacoes sobre o chunk que permitem filtragem pre-busca. Em vez de buscar em toda a base, filtre primeiro por metadados relevantes.
-          </p>
-
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
-                </svg>
-              </div>
-              <div>
-                <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Categoria/Tipo</h4>
-                <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">FAQ, Documentacao, Politica, Email, etc.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                </svg>
-              </div>
-              <div>
-                <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Data/Versao</h4>
-                <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">Ultima atualizacao, versao do produto, ano fiscal.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                </svg>
-              </div>
-              <div>
-                <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Permissoes/Audiencia</h4>
-                <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">Publico, Interno, Admin, Cliente Premium.</p>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
-                </svg>
-              </div>
-              <div>
-                <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Idioma/Regiao</h4>
-                <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">pt-BR, en-US, ES-latam, etc.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Pratica:</strong> Se o usuario e de Financeiro, filtre primeiro chunks com metadata.department = "finance" antes de fazer busca semantica.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Busca Hibrida -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span>
-          Busca Hibrida: Keyword + Semantica
-        </h2>
-
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-            Busca Hibrida combina dois metodos complementares:
-          </p>
-
-          <div class="grid md:grid-cols-2 gap-4 mb-4">
-            <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl">
-              <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Busca por Keyword (BM25)</h4>
-              <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Busca tradicional. Procura palavras exatas. Otimo para termos tecnicos, nomes proprios, codigos.</p>
-              <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> "Bug #12345" ou "RFC-2616"</p>
-            </div>
-
-            <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl">
-              <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Busca Semantica (Embeddings)</h4>
-              <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Busca por significado. Entende sinonimos e contexto. Otimo para perguntas naturais.</p>
-              <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> "Como resolver problema de login?" encontra "Autenticacao falhou"</p>
-            </div>
-          </div>
-
-          <div class="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 p-5 rounded-xl border border-blue-300 dark:border-blue-700">
-            <h4 class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Como Combinar (Hybrid Search)</h4>
-            <ol class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2 m-0 pl-5">
-              <li>Execute BM25 e Semantic Search em paralelo</li>
-              <li>Obtenha top 10 resultados de cada</li>
-              <li>Combine com Reciprocal Rank Fusion (RRF)</li>
-              <li>Retorne os top 5 chunks mais relevantes</li>
-            </ol>
-          </div>
-
-          <div class="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Resultado:</strong> Busca hibrida e 30-40% mais precisa que usar apenas um metodo. E o standard de mercado.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Regra de Fallback -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span>
-          Regra de Fallback: Admitir Quando Nao Sabe
-        </h2>
-
-        <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <p class="text-neutral-600 dark:text-neutral-400 mb-4">
-            A regra de fallback e uma instrucao explicita no prompt: "Se voce nao encontrar informacao relevante nos documentos fornecidos, responda: 'Nao encontrei essa informacao na base de conhecimento.'"
-          </p>
-
-          <div class="bg-red-50 dark:bg-red-900/20 p-5 rounded-xl border-l-4 border-red-500 mb-4">
-            <h4 class="font-bold text-red-700 dark:text-red-400 mb-2">Problema sem Fallback</h4>
-            <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">
-              Usuario: "Qual o prazo de entrega para Belem?"<br>
-              IA (sem achar na base): "O prazo de entrega para Belem e de 7-10 dias uteis." (INVENTADO!)
-            </p>
-          </div>
-
-          <div class="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border-l-4 border-green-500">
-            <h4 class="font-bold text-green-700 dark:text-green-400 mb-2">Com Fallback Correto</h4>
-            <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">
-              Usuario: "Qual o prazo de entrega para Belem?"<br>
-              IA: "Nao encontrei informacao especifica sobre prazo de entrega para Belem. Vou encaminhar para o time de logistica."
-            </p>
-          </div>
-
-          <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-            <p class="text-sm font-semibold text-blue-700 dark:text-blue-400 mb-2">Template de Fallback:</p>
-            <code class="text-xs bg-white dark:bg-neutral-900 p-3 rounded block text-neutral-700 dark:text-neutral-300">
-              Se a resposta nao estiver nos documentos fornecidos:<br>
-              - Nao invente informacoes<br>
-              - Responda: "Nao encontrei essa informacao na base."<br>
-              - Sugira proximos passos (ex: falar com suporte)
-            </code>
-          </div>
-        </div>
-      </section>
-
-      <!-- Exercicio Pratico -->
-      <section class="mb-10">
-        <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center">
-          <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">5</span>
-          Exercicio Pratico
-        </h2>
-
-        <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 rounded-2xl text-white shadow-xl">
-          <h3 class="text-xl font-bold mb-4 text-white">Teste RAG com NotebookLM</h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span>
-              <p class="m-0">Acesse notebooklm.google.com e crie um novo notebook.</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span>
-              <p class="m-0">Upload 3-5 documentos da sua empresa (politicas, FAQs, manuais).</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span>
-              <p class="m-0">Faca perguntas especificas que ESTAO nos docs. Observe como ele cita as fontes.</p>
-            </div>
-
-            <div class="flex items-start">
-              <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span>
-              <p class="m-0">Faca uma pergunta que NAO esta nos docs. Veja o fallback em acao.</p>
-            </div>
-          </div>
-
-          <div class="mt-6 p-4 bg-white/10 rounded-xl">
-            <p class="text-sm m-0"><strong>Objetivo:</strong> Entender na pratica como RAG busca, recupera e admite quando nao sabe. NotebookLM e RAG pronto para usar.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Resumo -->
-      <section class="mb-10">
-        <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl">
-          <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3>
-          <ul class="space-y-2 m-0 p-0 list-none">
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Chunking: quebrar docs em pedacos de 400-800 tokens
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Metadados: etiquetas para filtrar antes da busca
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Busca Hibrida: combinar keyword + semantica = 30-40% mais precisao
-            </li>
-            <li class="flex items-center text-neutral-700 dark:text-neutral-300">
-              <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-              </svg>
-              Fallback: sempre incluir instrucao para admitir quando nao sabe
-            </li>
-          </ul>
-        </div>
-      </section>
-
-    </article>
-
-    <!-- Navigation -->
-    <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700">
-      <a href="modulo1-context-pratica.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-blue-500 transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        Modulo Anterior
-      </a>
-      <a href="modulo3-automacao.html" class="flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors">
-        Proximo Modulo
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-        </svg>
-      </a>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <p class="text-neutral-500 dark:text-neutral-400 text-sm">
-        FIA 2026 - Trilha 2: Implementacao - Modulo 2: RAG Pratico - Memoria que Funciona
-      </p>
-      <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">ARCKHÉ AI</a></p>
-    </div>
-  </footer>
-
-  <!-- JavaScript -->
-  <script>
-    // Theme Toggle
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.prose h2{margin-top:2rem;margin-bottom:1rem}.prose h3{margin-top:1.5rem;margin-bottom:.75rem}.prose p{margin-bottom:1rem}.prose ul{margin-bottom:1rem;padding-left:1.5rem}.prose li{margin-bottom:.5rem}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <a href="../modulos.html" class="flex items-center space-x-2 text-neutral-600 dark:text-neutral-400 hover:text-primary transition-colors"> <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> <span>Voltar para Modulos</span> </a> <div class="flex items-center space-x-4"> <span class="text-blue-500 font-semibold hidden sm:block">Modulo 02</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-xs text-sky-500 hover:text-sky-400 transition-colors hidden sm:block">Arckhé</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700 hover:bg-neutral-200 dark:hover:bg-neutral-600 transition-colors"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-700" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="mb-12"> <div class="flex items-center gap-4 mb-6"> <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg">02</div> <div> <span class="text-blue-500 font-semibold text-sm">TRILHA 2 - IMPLEMENTACAO</span> <h1 class="text-3xl sm:text-4xl font-bold">RAG Pratico: Memoria que Funciona</h1> </div> </div> <p class="text-xl text-neutral-600 dark:text-neutral-400">Chunking inteligente, metadados, busca hibrida e regras de fallback para respostas precisas.</p> </div> <article class="prose prose-lg dark:prose-invert max-w-none"> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-2xl border border-blue-200 dark:border-blue-800 mb-8"> <p class="text-lg text-neutral-700 dark:text-neutral-300 m-0"> RAG (Retrieval-Augmented Generation) e como dar memoria externa a IA. Em vez de confiar apenas no conhecimento do modelo, buscamos informacoes relevantes em sua base de dados e injetamos no contexto. A implementacao pratica tem 4 pilares: <strong>Chunking, Metadados, Busca Hibrida e Fallback</strong>. </p> </div> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">1</span> Chunking Inteligente: Quebrar Documentos em Pedacos Logicos </h2> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"> <div class="bg-blue-100 dark:bg-blue-900/30 p-4 rounded-lg mb-4"> <p class="font-semibold text-blue-700 dark:text-blue-400 m-0">Conceito-chave:</p> <p class="text-neutral-700 dark:text-neutral-300 m-0 mt-2">Chunking e o processo de dividir documentos grandes em pedacos menores e semanticamente coerentes. Um chunk bom contem uma unidade completa de significado.</p> </div> <p class="text-neutral-600 dark:text-neutral-400 mb-4"> <strong>Estrategias de Chunking:</strong> </p> <div class="grid gap-4"> <div class="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border-l-4 border-green-500"> <h4 class="font-bold text-green-700 dark:text-green-400 mb-2">Por Secao/Topico</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Ideal para documentacao tecnica. Quebra por headers (H1, H2, H3) ou mudanca de assunto. Cada chunk = 1 topico completo.</p> <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> Manual de produto com secoes "Instalacao", "Configuracao", "Troubleshooting".</p> </div> <div class="bg-purple-50 dark:bg-purple-900/20 p-5 rounded-xl border-l-4 border-purple-500"> <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Por Tamanho Fixo com Overlap</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">500-1000 tokens por chunk, com overlap de 10-20%. Evita cortar informacao no meio.</p> <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> Base de conhecimento de FAQs onde cada pergunta+resposta e um chunk.</p> </div> <div class="bg-amber-50 dark:bg-amber-900/20 p-5 rounded-xl border-l-4 border-amber-500"> <h4 class="font-bold text-amber-700 dark:text-amber-400 mb-2">Por Unidade de Negocio</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Cada chunk = 1 produto, 1 cliente, 1 transacao. Alinha com a logica do seu dominio.</p> <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> CRM onde cada chunk e o perfil completo de um cliente.</p> </div> </div> <div class="mt-4 p-4 bg-red-50 dark:bg-red-900/20 rounded-lg"> <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Erro Comum:</strong> Chunks muito pequenos perdem contexto. Chunks muito grandes excedem a janela de atencao. O sweet spot e 400-800 tokens.</p> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">2</span> Metadados: Etiquetas para Filtrar </h2> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"> <p class="text-neutral-600 dark:text-neutral-400 mb-4"> Metadados sao informacoes sobre o chunk que permitem filtragem pre-busca. Em vez de buscar em toda a base, filtre primeiro por metadados relevantes. </p> <div class="space-y-4"> <div class="flex items-start"> <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path> </svg> </div> <div> <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Categoria/Tipo</h4> <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">FAQ, Documentacao, Politica, Email, etc.</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path> </svg> </div> <div> <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Data/Versao</h4> <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">Ultima atualizacao, versao do produto, ano fiscal.</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path> </svg> </div> <div> <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Permissoes/Audiencia</h4> <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">Publico, Interno, Admin, Cliente Premium.</p> </div> </div> <div class="flex items-start"> <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"> <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path> </svg> </div> <div> <h4 class="font-semibold text-neutral-900 dark:text-neutral-100">Idioma/Regiao</h4> <p class="text-neutral-600 dark:text-neutral-400 text-sm m-0">pt-BR, en-US, ES-latam, etc.</p> </div> </div> </div> <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg"> <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Pratica:</strong> Se o usuario e de Financeiro, filtre primeiro chunks com metadata.department = "finance" antes de fazer busca semantica.</p> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">3</span> Busca Hibrida: Keyword + Semantica </h2> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"> <p class="text-neutral-600 dark:text-neutral-400 mb-4"> Busca Hibrida combina dois metodos complementares: </p> <div class="grid md:grid-cols-2 gap-4 mb-4"> <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl"> <h4 class="font-bold text-blue-700 dark:text-blue-400 mb-2">Busca por Keyword (BM25)</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Busca tradicional. Procura palavras exatas. Otimo para termos tecnicos, nomes proprios, codigos.</p> <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> "Bug #12345" ou "RFC-2616"</p> </div> <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl"> <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2">Busca Semantica (Embeddings)</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0">Busca por significado. Entende sinonimos e contexto. Otimo para perguntas naturais.</p> <p class="text-neutral-600 dark:text-neutral-400 text-xs mt-2 m-0"><strong>Exemplo:</strong> "Como resolver problema de login?" encontra "Autenticacao falhou"</p> </div> </div> <div class="bg-gradient-to-r from-blue-100 to-purple-100 dark:from-blue-900/20 dark:to-purple-900/20 p-5 rounded-xl border border-blue-300 dark:border-blue-700"> <h4 class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Como Combinar (Hybrid Search)</h4> <ol class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2 m-0 pl-5"> <li>Execute BM25 e Semantic Search em paralelo</li> <li>Obtenha top 10 resultados de cada</li> <li>Combine com Reciprocal Rank Fusion (RRF)</li> <li>Retorne os top 5 chunks mais relevantes</li> </ol> </div> <div class="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg"> <p class="text-sm text-neutral-700 dark:text-neutral-300 m-0"><strong>Resultado:</strong> Busca hibrida e 30-40% mais precisa que usar apenas um metodo. E o standard de mercado.</p> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">4</span> Regra de Fallback: Admitir Quando Nao Sabe </h2> <div class="bg-white dark:bg-neutral-800 p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-sm"> <p class="text-neutral-600 dark:text-neutral-400 mb-4"> A regra de fallback e uma instrucao explicita no prompt: "Se voce nao encontrar informacao relevante nos documentos fornecidos, responda: 'Nao encontrei essa informacao na base de conhecimento.'" </p> <div class="bg-red-50 dark:bg-red-900/20 p-5 rounded-xl border-l-4 border-red-500 mb-4"> <h4 class="font-bold text-red-700 dark:text-red-400 mb-2">Problema sem Fallback</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0"> Usuario: "Qual o prazo de entrega para Belem?"<br> IA (sem achar na base): "O prazo de entrega para Belem e de 7-10 dias uteis." (INVENTADO!) </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-5 rounded-xl border-l-4 border-green-500"> <h4 class="font-bold text-green-700 dark:text-green-400 mb-2">Com Fallback Correto</h4> <p class="text-neutral-700 dark:text-neutral-300 text-sm m-0"> Usuario: "Qual o prazo de entrega para Belem?"<br> IA: "Nao encontrei informacao especifica sobre prazo de entrega para Belem. Vou encaminhar para o time de logistica." </p> </div> <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg"> <p class="text-sm font-semibold text-blue-700 dark:text-blue-400 mb-2">Template de Fallback:</p> <code class="text-xs bg-white dark:bg-neutral-900 p-3 rounded block text-neutral-700 dark:text-neutral-300"> Se a resposta nao estiver nos documentos fornecidos:<br> - Nao invente informacoes<br> - Responda: "Nao encontrei essa informacao na base."<br> - Sugira proximos passos (ex: falar com suporte) </code> </div> </div> </section> <section class="mb-10"> <h2 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 flex items-center"> <span class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm font-bold mr-3">5</span> Exercicio Pratico </h2> <div class="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 rounded-2xl text-white shadow-xl"> <h3 class="text-xl font-bold mb-4 text-white">Teste RAG com NotebookLM</h3> <div class="space-y-4"> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">1</span> <p class="m-0">Acesse notebooklm.google.com e crie um novo notebook.</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">2</span> <p class="m-0">Upload 3-5 documentos da sua empresa (politicas, FAQs, manuais).</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">3</span> <p class="m-0">Faca perguntas especificas que ESTAO nos docs. Observe como ele cita as fontes.</p> </div> <div class="flex items-start"> <span class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold mr-3 flex-shrink-0">4</span> <p class="m-0">Faca uma pergunta que NAO esta nos docs. Veja o fallback em acao.</p> </div> </div> <div class="mt-6 p-4 bg-white/10 rounded-xl"> <p class="text-sm m-0"><strong>Objetivo:</strong> Entender na pratica como RAG busca, recupera e admite quando nao sabe. NotebookLM e RAG pronto para usar.</p> </div> </div> </section> <section class="mb-10"> <div class="bg-neutral-100 dark:bg-neutral-800 p-6 rounded-2xl"> <h3 class="text-xl font-bold mb-4 text-neutral-900 dark:text-neutral-100">Resumo do Modulo</h3> <ul class="space-y-2 m-0 p-0 list-none"> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Chunking: quebrar docs em pedacos de 400-800 tokens </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Metadados: etiquetas para filtrar antes da busca </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Busca Hibrida: combinar keyword + semantica = 30-40% mais precisao </li> <li class="flex items-center text-neutral-700 dark:text-neutral-300"> <svg class="w-5 h-5 text-blue-500 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path> </svg> Fallback: sempre incluir instrucao para admitir quando nao sabe </li> </ul> </div> </section> </article> <div class="flex justify-between items-center mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700"> <a href="modulo1-context-pratica.html" class="flex items-center text-neutral-600 dark:text-neutral-400 hover:text-blue-500 transition-colors"> <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path> </svg> Modulo Anterior </a> <a href="modulo3-automacao.html" class="flex items-center px-6 py-3 bg-blue-500 text-white rounded-lg font-semibold hover:bg-blue-600 transition-colors"> Proximo Modulo <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path> </svg> </a> </div> </main> <footer class="bg-neutral-100 dark:bg-neutral-800 border-t border-neutral-200 dark:border-neutral-700 py-8 mt-12"> <div class="max-w-4xl mx-auto px-4 text-center"> <p class="text-neutral-500 dark:text-neutral-400 text-sm"> FIA 2026 - Trilha 2: Implementacao - Modulo 2: RAG Pratico - Memoria que Funciona </p> <p class="text-neutral-400 dark:text-neutral-500 text-xs mt-2"><a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 transition-colors">Arckhé</a></p> </div> </footer> <script> // Theme Toggle
     const themeToggleBtn = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
@@ -433,7 +63,45 @@
         document.documentElement.classList.add('dark');
         localStorage.setItem('color-theme', 'dark');
       }
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
